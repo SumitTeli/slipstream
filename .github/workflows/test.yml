@@ -1,0 +1,23 @@
+name: test
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    # Free for public repositories; skipped while private.
+    if: ${{ !github.event.repository.private }}
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: swift --version
+      - run: scripts/test.sh
+      - run: swift build
+      - name: End-to-end checks against a fake AI server
+        run: |
+          for t in loop check showonly notes file typedline freefall03 provider; do
+            python3 scripts/${t}_test.py .build/debug/Slipstream
+          done

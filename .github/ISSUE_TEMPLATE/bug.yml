@@ -1,0 +1,25 @@
+name: Bug
+description: Something did the wrong thing, or nothing
+body:
+  - type: textarea
+    attributes:
+      label: What you said or typed
+      description: Leave out anything private.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: What happened, and what you expected
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Slipstream version, macOS version, AI provider and model
+      placeholder: 0.1.0, macOS 26.1, Claude Haiku
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Log lines (optional)
+      description: From ~/Library/Application Support/Slipstream/events.log. Read them first and remove anything private.
+      render: text

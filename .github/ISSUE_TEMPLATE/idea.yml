@@ -1,0 +1,8 @@
+name: Idea
+description: Something Slipstream should do
+body:
+  - type: textarea
+    attributes:
+      label: What you want to say to it, and what it should do
+    validations:
+      required: true
