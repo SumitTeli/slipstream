@@ -26,7 +26,10 @@ Free, open source, and your voice never leaves your Mac.
 
 </div>
 
-<!-- Demo video: put docs/images/demo.gif here once recorded -->
+<p align="center">
+  <img src="docs/images/demo-draw.gif" width="820" alt="Someone says &quot;Draw the ocean&quot; during a skribbl.io game. Slipstream draws three blue waves and the other players guess the word.">
+  <br><sub><i>"Draw the ocean." Slipstream takes its turn in a live skribbl.io game, and the other players guess it.</i></sub>
+</p>
 
 ## Just say it
 
@@ -37,6 +40,17 @@ Free, open source, and your voice never leaves your Mac.
 > **"Show me how to export this as a PDF."** *(it points, you click)*
 > **"Tell me when the download finishes."**
 > **"Keep score of this game."**
+
+<table>
+<tr>
+<td width="50%" align="center"><img src="docs/images/demo-2048.gif" alt="Slipstream playing 2048 by itself"><br><sub><i>"Go to 2048 and play by yourself." (6x speed)</i></sub></td>
+<td width="50%" valign="middle">
+
+**It keeps going on its own.** Ask it to play, watch or keep score, and it keeps looking at the screen and acting until you say stop. Move the mouse or press a key at any time and it hands control straight back to you.
+
+</td>
+</tr>
+</table>
 
 ## What it can do
 
