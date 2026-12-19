@@ -1,10 +1,6 @@
 <div align="center">
 
-<img src="docs/images/logo.svg" width="120" alt="Slipstream logo">
-
-# Slipstream
-
-**Talk to your Mac. It does the work.**
+<img src="docs/images/banner.jpg" alt="Slipstream: Talk to your Mac. It does the work." width="100%">
 
 Hold a key, say what you want, and Slipstream clicks, types, opens apps and finds files for you, using the AI you choose.
 Free, open source, and your voice never leaves your Mac.
@@ -16,10 +12,6 @@ Free, open source, and your voice never leaves your Mac.
 [![Tests](https://github.com/SumitTeli/slipstream/actions/workflows/test.yml/badge.svg)](https://github.com/SumitTeli/slipstream/actions/workflows/test.yml)
 
 [Install](#install) · [What it can do](#what-it-can-do) · [How it works](#how-it-works) · [Privacy](#what-leaves-your-mac) · [Safety](#safety) · [Contributing](CONTRIBUTING.md)
-
-<br>
-
-<img src="docs/images/pill-any-dark.png" alt="The Slipstream drop at the top of the screen: Hold right Alt to talk" width="560">
 
 </div>
 
