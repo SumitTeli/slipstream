@@ -47,6 +47,14 @@ Free, open source, and your voice never leaves your Mac.
 
 </td>
 </tr>
+<tr>
+<td valign="middle">
+
+**It reads what is on screen and acts on it.** Here it opens TypeRacer, joins a race, waits out the countdown and types the passage it reads. (TypeRacer's bot check then rejects the race, as it should: the typing is far too fast for a person.)
+
+</td>
+<td align="center"><img src="docs/images/demo-typeracer.gif" alt="Slipstream opening TypeRacer, joining a race and typing the passage"><br><sub><i>"Open TypeRacer in Chrome." "Enter a race and play." (countdown sped up)</i></sub></td>
+</tr>
 </table>
 
 ## What it can do
