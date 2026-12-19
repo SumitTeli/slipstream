@@ -55,6 +55,11 @@ public enum Check {
         // A short link has no name to compare, so it may lead anywhere.
         return b != nil && y.isEmpty || x.contains { p in y.contains { p.hasPrefix($0) || $0.hasPrefix(p) } }
     }
+    /// The words of a browser's own page for an address that does not work.
+    public static func browserError(_ words: [String]) -> String? {
+        let marks = ["can\u{2019}t be reached", "can't be reached", "server ip address could not be found", "dns_probe", "err_name_not_resolved", "err_connection", "server not found", "hmm. we\u{2019}re having trouble finding that site", "can\u{2019}t find the server", "can't find the server"]
+        return words.first { w in let l = w.lowercased(); return marks.contains { l.contains($0) } }.map { String($0.prefix(80)) }
+    }
     static func failedPage(_ title: String) -> Bool {
         let t = title.lowercased()
         return ["404", "page not found", "can\u{2019}t be reached", "can't be reached", "server not found", "can\u{2019}t open the page", "problem loading page", "access denied"].contains { t.contains($0) }

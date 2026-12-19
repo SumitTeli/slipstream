@@ -87,6 +87,12 @@ enum AX {
     static func screenIndex(_ r: CGRect, in s: [CGRect]) -> Int? {
         s.firstIndex(where: { $0.contains(CGPoint(x: r.midX, y: r.midY)) }) ?? s.indices.max(by: { s[$0].intersection(r).width * s[$0].intersection(r).height < s[$1].intersection(r).width * s[$1].intersection(r).height })
     }
+    /// The title of the window in front now, not when it was last read.
+    static func windowTitle(_ app: NSRunningApplication) -> String? {
+        let e = application(app.processIdentifier)
+        AXUIElementSetMessagingTimeout(e, 0.3)
+        return (element(e, kAXFocusedWindowAttribute) ?? element(e, kAXMainWindowAttribute)).flatMap { string($0, kAXTitleAttribute) }
+    }
     /// Which screen the window in front is on, when there is more than one.
     static func frontScreen(_ pid: pid_t?) -> String {
         let s = screens().map(\.bounds)

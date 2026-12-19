@@ -26,6 +26,11 @@ import Testing
         #expect(!Check.loading(after: v, b { $0.host = "game.io"; $0.title = "Free drawing game" }))
         #expect(!Check.loading(after: .pressElement(3), a))
     }
+    @Test func readsABrowserErrorPage() {
+        #expect(Check.browserError(["scribble.io", "This site can\u{2019}t be reached", "DNS_PROBE_FINISHED_NXDOMAIN"]) != nil)
+        #expect(Check.browserError(["Safari can\u{2019}t find the server."]) != nil)
+        #expect(Check.browserError(["Play!", "Create Private Room"]) == nil)
+    }
     @Test func noticesLostLetters() {
         #expect(Check.holds("Ada Lovelace", "ada lovelace") && Check.holds("(555) 010-2030", "5550102030"))
         #expect(!Check.holds("a Lovelace", "Ada Lovelace") && !Check.holds("", "Ada"))

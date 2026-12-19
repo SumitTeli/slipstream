@@ -15,7 +15,7 @@ public enum Quick: Equatable, Sendable {
     ]
 
     /// "www.example.com" and "m.example.com" are the same site.
-    static func sameSite(_ a: String?, _ b: String?) -> Bool {
+    public static func sameSite(_ a: String?, _ b: String?) -> Bool {
         func root(_ h: String?) -> String? { h.map { $0.lowercased().split(separator: ".").suffix(2).joined(separator: ".") } }
         guard let x = root(a), !x.isEmpty else { return false }
         return x == root(b)

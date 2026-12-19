@@ -528,7 +528,7 @@ actor Agent {
 
     private func watch() async {
         let start = now()
-        var edges: [String: Edge] = [:], looked = 0.0, acted = 0.0, looks = 0, idle = 0, moments: [String: Moment] = [:], lastShown: [String] = [], home: pid_t?, homeAt = 0.0, left = 0.0, read = 0.0, pressed: (r: Int, g: Int, b: Int)?
+        var edges: [String: Edge] = [:], looked = 0.0, acted = 0.0, looks = 0, idle = 0, moments: [String: Moment] = [:], lastShown: [String] = [], home: pid_t?, homeSite: String?, homeAt = 0.0, left = 0.0, read = 0.0, pressed: (r: Int, g: Int, b: Int)?
         await ui.watching(rules.last?.summary)
         defer { watcher = nil; rules = [] }
         // Half an hour, or 600 paid looks, whichever comes first.
@@ -536,11 +536,13 @@ actor Agent {
             try? await Task.sleep(for: .milliseconds(120))
             if busy, !onlyThinking { continue }
             // It watches the window it was asked about and nothing else. Elsewhere it waits, then gives up.
-            let front = Self.front?.processIdentifier
+            let front = Self.front?.processIdentifier, site = page()
             // A watch set since belongs to the window in front now, not to the one an older watch was about.
-            if home == nil || watchSince > homeAt { home = front; homeAt = now(); left = 0 }
-            if front != home {
-                if left == 0 { left = now(); Metrics.event("watching paused: another app is in front") }
+            if home == nil || watchSince > homeAt { home = front; homeSite = site; homeAt = now(); left = 0 }
+            // In a browser the watch belongs to the site, so opening another site does not hand it the old job.
+            let elsewhere = front != home || (homeSite?.isEmpty == false && site?.isEmpty == false && !Quick.sameSite(site, homeSite))
+            if elsewhere {
+                if left == 0 { left = now(); Metrics.event("watching paused: another app or site is in front") }
                 if now() - left > 120 { await ui.say("Stopped watching, since you moved on"); break }
                 continue
             }
@@ -789,7 +791,7 @@ actor Agent {
 
     private func look() -> Look {
         let f = Self.front
-        return Look(app: f?.localizedName ?? "", host: f.flatMap { Quick.isBrowser($0.bundleIdentifier) ? AX.page($0) : nil }, title: seen.title, fingerprint: seen.fingerprint)
+        return Look(app: f?.localizedName ?? "", host: f.flatMap { Quick.isBrowser($0.bundleIdentifier) ? AX.page($0) : nil }, title: f.flatMap(AX.windowTitle) ?? seen.title, fingerprint: seen.fingerprint)
     }
     /// Looks at the window again after the last step. Nil means it worked as far as the Mac can tell.
     private func doubts(about action: Action, was: Look) async -> String? {
@@ -807,7 +809,15 @@ actor Agent {
             await ready(from: was.fingerprint, most: slow ? 1 : 0.5)
             let seen = look(), wrong = Check.problem(after: action, before: was, now: seen)
             // A page that looks right but has not loaded may still be sent on to another site.
-            if wrong == nil, Check.loading(after: action, seen), now() - start < 3.5, !Task.isCancelled { continue }
+            if wrong == nil, Check.loading(after: action, seen), !Task.isCancelled {
+                // A browser's own error page is titled with just the address, so its words tell.
+                if now() - start > 0.8 {
+                    _ = await readElements(limit: 40, budget: 0.15)
+                    let words = self.seen.entries.compactMap { if case .text(let t) = $0 { return t } else { return nil } } + self.seen.items.map(\.label)
+                    if let e = Check.browserError(words) { return "the page shows an error: \(e)" }
+                }
+                if now() - start < 3.5 { continue }
+            }
             if wrong == nil || now() - start > (slow ? 3.5 : 1.2) || Task.isCancelled { return wrong }
         }
     }
