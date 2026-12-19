@@ -115,6 +115,7 @@ enum Need: String, CaseIterable {
     }
     func recolor(_ hex: String) async { ink.recolor(hex) }
     func write(_ name: String, _ text: String?, at: CGPoint?) async { ink.write(name, text, at: at) }
+    func place(_ name: String, _ spot: String) async -> Bool { ink.place(name, spot) }
     func resize(_ size: String) async { ink.resize(size) }
     func move(_ name: String, to p: CGPoint) async { ink.move(name, to: p) }
     func sketch(_ s: Sketch) async { ink.sketch(s) }

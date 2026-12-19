@@ -214,6 +214,24 @@ struct InkView: View {
             if let i = model.art.firstIndex(where: { $0.id == name }) { model.art[i].center = p }
         }
     }
+    /// Moves something written or drawn earlier to a part of its screen. Corner puts text back in the list.
+    func place(_ name: String, _ spot: String) -> Bool {
+        let o = model.origin, z = model.size
+        let p: CGPoint? = switch spot {
+        case "center": CGPoint(x: o.x + z.width / 2, y: o.y + z.height / 2)
+        case "top": CGPoint(x: o.x + z.width / 2, y: o.y + z.height * 0.15)
+        case "bottom": CGPoint(x: o.x + z.width / 2, y: o.y + z.height * 0.85)
+        case "left": CGPoint(x: o.x + z.width * 0.2, y: o.y + z.height / 2)
+        case "right": CGPoint(x: o.x + z.width * 0.8, y: o.y + z.height / 2)
+        default: nil
+        }
+        var found = false
+        withAnimation(.easeOut(duration: 0.25)) {
+            if let i = model.notes.firstIndex(where: { $0.id == name }) { model.notes[i].at = p; found = true }
+            if let i = model.art.firstIndex(where: { $0.id == name }) { model.art[i].center = p; found = true }
+        }
+        return found
+    }
     func resize(_ s: String) { model.scale = ["small": 0.65, "medium": 1, "large": 1.7, "huge": 3][s] ?? 1 }
     /// Lessons come and go; written notes stay until they are erased.
     func wipeLesson() { fade?.cancel(); model.marks = []; model.card = nil; tidy() }

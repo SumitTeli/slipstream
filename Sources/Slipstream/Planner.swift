@@ -30,6 +30,7 @@ enum Planner {
     picture <name> <svg ...>...</svg>    (draw anything on the screen, all on one line: simple filled shapes in good colors with every part that makes it recognizable, viewBox 0 0 200 200, no background)
     erase <name>
     size <small, medium, large or huge>    (only of text and pictures written on screen earlier, never of something in the window)
+    place <name> <center, top, bottom, left, right or corner>    (move text or a picture written on screen earlier)
     color <#rrggbb>    (of drawings and written text; works at once, no need to look)
     clear    (wipe everything drawn)
     whenever <words on a control or page> | press    (from now on, press it each time it appears)
@@ -133,6 +134,7 @@ enum Planner {
     draw <name> path <x> <y> <x> <y> ...    (a freehand line through the points)
     color <#rrggbb>
     size <small, medium, large or huge>
+    place <name> <center, top, bottom, left, right or corner>
     erase <name>
     save    (keep this picture as a photo, when the instruction asks for a photo, picture or snapshot of the moment)
     say <short message>

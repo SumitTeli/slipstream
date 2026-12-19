@@ -16,3 +16,12 @@ import Testing
         #expect(!ShowOnly.offers(tool: "move_window"))
     }
 }
+
+@Suite struct PlaceTests {
+    @Test func movesWrittenTextAround() throws {
+        #expect(try PlanLine.parse("place title centre") == .place("title", "center"))
+        #expect(try PlanLine.parse("place title Top") == .place("title", "top"))
+        #expect(throws: ActionError.self) { try PlanLine.parse("place title moon") }
+        #expect(throws: ActionError.self) { try PlanLine.parse("place title") }
+    }
+}

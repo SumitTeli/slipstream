@@ -17,6 +17,8 @@ protocol AgentUI: Sendable {
     func wipe() async
     func write(_ name: String, _ text: String?, at: CGPoint?) async
     func resize(_ size: String) async
+    /// False when nothing by that name is on screen.
+    func place(_ name: String, _ spot: String) async -> Bool
     /// Moves something already on screen.
     func move(_ name: String, to: CGPoint) async
     func sketch(_ s: Sketch) async
@@ -339,6 +341,7 @@ actor Agent {
                     case .write(let n, let t): held.append((n, t, raw))
                     case .erase(let n): notes[n] = nil; await ui.write(n, nil, at: nil); did.append(raw)
                     case .size(let s): if inked { await ui.resize(s); did.append(raw) } else { pointless = true }
+                    case .place(let n, let w): if await ui.place(n, w) { did.append(raw) } else { did.append("(nothing called \(n) is on screen)") }
                     case .picture(let n, let svg):
                         guard await ui.picture(n, svg: svg, at: nil, width: 340) else { throw ActionError("macOS could not draw that picture") }
                         Metrics.event("drew a picture, \(svg.utf8.count) bytes")
@@ -735,11 +738,12 @@ actor Agent {
             let n = p[1].split(separator: " ").compactMap { Double($0) }
             guard n.count >= 4, n.count % 2 == 0, n.count <= 400 else { return false }
             return await execute(.stroke(stride(from: 0, to: n.count, by: 2).map { CGPoint(x: n[$0], y: n[$0 + 1]) })).error == nil
-        case "write", "erase", "key", "size", "color":
+        case "write", "erase", "key", "size", "color", "place":
             switch try? PlanLine.parse(line) {
             case .write(let n, let t): notes[n] = t; await ui.write(n, t, at: nil)
             case .erase(let n): notes[n] = nil; await ui.write(n, nil, at: nil)
             case .size(let s): await ui.resize(s)
+            case .place(let n, let w): return await ui.place(n, w)
             case .color(let c): await ui.recolor(c)
             case .action(let a): return await execute(a).error == nil
             default: return false

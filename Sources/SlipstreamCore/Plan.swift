@@ -18,6 +18,8 @@ public enum PlanLine: Equatable, Sendable {
     case erase(String)
     case picture(String, svg: String)
     case size(String)
+    /// Text or a picture written on screen earlier, moved to a part of the screen.
+    case place(String, String)
     case rule(Rule)
     case chase
     case explain(String)
@@ -48,6 +50,10 @@ public enum PlanLine: Equatable, Sendable {
             let parts = rest.split(separator: " ", maxSplits: 1).map(String.init)
             guard parts.count == 2 else { throw ActionError("picture needs a name and a drawing") }
             return .picture(parts[0], svg: try Picture.clean(parts[1]))
+        case "place":
+            let parts = rest.lowercased().split(separator: " ").map(String.init)
+            guard parts.count == 2, ["center", "centre", "middle", "top", "bottom", "left", "right", "corner"].contains(parts[1]) else { throw ActionError("place needs a name and center, top, bottom, left, right or corner") }
+            return .place(parts[0], parts[1] == "centre" || parts[1] == "middle" ? "center" : parts[1])
         case "size":
             guard ["small", "medium", "large", "huge"].contains(rest) else { throw ActionError("Bad size") }
             return .size(rest)
@@ -200,7 +206,7 @@ extension Quick {
 
 /// A pasted text or file sometimes comes over several lines instead of one. Puts those back together.
 public struct LineJoiner {
-    static let verbs: Set<String> = ["open_url", "window", "open_app", "volume", "quit_app", "close_windows", "close_tabs", "move_window", "make_folder", "write_file", "open_file", "press", "type", "paste", "key", "scroll", "show", "explain", "write", "picture", "erase", "size", "color", "clear", "whenever", "chase", "watch", "remember", "done", "ignore", "next", "look"]
+    static let verbs: Set<String> = ["open_url", "window", "open_app", "volume", "quit_app", "close_windows", "close_tabs", "move_window", "make_folder", "write_file", "open_file", "press", "type", "paste", "key", "scroll", "show", "explain", "write", "picture", "erase", "size", "place", "color", "clear", "whenever", "chase", "watch", "remember", "done", "ignore", "next", "look"]
     private var held: String?
     public init() {}
     public mutating func feed(_ line: String) -> [String] {

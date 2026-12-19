@@ -17,6 +17,7 @@ struct Terminal: AgentUI {
     func recolor(_ hex: String) async {}
     func wipe() async {}
     func write(_ name: String, _ text: String?, at: CGPoint?) async { print("  screen[\(name)] \(text ?? "erased")"); fflush(stdout) }
+    func place(_ name: String, _ spot: String) async -> Bool { print("  screen[\(name)] moved to \(spot)"); fflush(stdout); return true }
     func resize(_ size: String) async {}
     func move(_ name: String, to: CGPoint) async {}
     func picture(_ name: String, svg: String, at: CGPoint?, width: CGFloat) async -> Bool { print("  draws picture \(name)"); return true }
