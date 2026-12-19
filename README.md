@@ -19,10 +19,7 @@ Free, open source, and your voice never leaves your Mac.
 
 <br>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/pill-any-dark.png">
-  <img src="docs/images/pill-any-light.png" alt="The Slipstream drop at the top of the screen: Hold right Alt to talk" width="560">
-</picture>
+<img src="docs/images/pill-any-dark.png" alt="The Slipstream drop at the top of the screen: Hold right Alt to talk" width="560">
 
 </div>
 
@@ -177,10 +174,7 @@ Slipstream is a fast bridge: the AI does the thinking, and Slipstream gives it e
 - **Nothing else.** No account, no analytics, no server of ours. Keys are kept in your Keychain. History is off unless you turn it on, and stays on the Mac.
 
 <p align="center">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/notice-dark.png">
-  <img src="docs/images/notice-light.png" alt="The notice shown before anything is sent" width="420">
-</picture>
+<img src="docs/images/notice-dark.png" alt="The notice shown before anything is sent" width="420">
 </p>
 
 ## Safety
@@ -207,10 +201,7 @@ The bar under the drop lists anything still missing, with a button to fix each o
 - The menu bar icon shows idle, listening or working. A second copy of the app is not started; the first one comes to the front.
 
 <p align="center">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/history-dark.png">
-  <img src="docs/images/history-light.png" alt="History window" width="560">
-</picture>
+<img src="docs/images/history-dark.png" alt="History window" width="560">
 </p>
 
 <details>
@@ -236,10 +227,7 @@ Say "show me how to export this as a PDF". It draws a numbered box on the next t
 <summary><b>Notes for each app</b></summary>
 
 <p align="center">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/notes-dark.png">
-  <img src="docs/images/notes-light.png" alt="Notes for each app" width="420">
-</picture>
+<img src="docs/images/notes-dark.png" alt="Notes for each app" width="420">
 </p>
 
 </details>
