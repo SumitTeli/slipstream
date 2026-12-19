@@ -11,7 +11,7 @@ Free, open source, and your voice never leaves your Mac.
 ![Swift 6](https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white)
 [![Tests](https://github.com/SumitTeli/slipstream/actions/workflows/test.yml/badge.svg)](https://github.com/SumitTeli/slipstream/actions/workflows/test.yml)
 
-[Install](#install) · [What it can do](#what-it-can-do) · [How it works](#how-it-works) · [Privacy](#what-leaves-your-mac) · [Safety](#safety) · [Contributing](CONTRIBUTING.md)
+[Install](#install) · [What it can do](#what-it-can-do) · [Compared](#slipstream-compared) · [FAQ](#faq) · [How it works](#how-it-works) · [Privacy](#what-leaves-your-mac) · [Safety](#safety) · [Contributing](CONTRIBUTING.md)
 
 </div>
 
@@ -96,6 +96,19 @@ Labels, arrows, circles, notes, whole pictures. Labels on a moving thing follow 
 </tr>
 </table>
 
+## Slipstream compared
+
+| | Slipstream | OpenAI Skydive | Freefall |
+|---|---|---|---|
+| Open source | Yes, MIT | No | Yes, MIT |
+| Models | Claude, OpenAI, Gemini, Groq, OpenRouter, DeepSeek, Ollama, LM Studio, any compatible server, or your ChatGPT plan | OpenAI only | OpenAI, Anthropic, Gemini, OpenRouter, local |
+| Your voice | Turned into text on the Mac, never sent | — | Sent to a speech service unless a local speech model is picked |
+| Everyday commands with no AI call | Yes ("scroll down", "close Brave", "next tab") | — | Yes |
+| Platforms | macOS 26, Apple silicon | macOS | macOS; Windows and Linux in preview |
+| Price | Free, you pay your model usage | ChatGPT Pro | Free, you pay your model usage |
+
+As each project describes itself, December 2026. "—" means we could not check it.
+
 ## Install
 
 **One line** (checks the download against the release checksum, then installs into Applications):
@@ -131,6 +144,10 @@ On first start Slipstream asks for:
 | Screen Recording | To look at the screen when the words on it are not enough. |
 
 Because releases are not signed with a Developer ID, macOS may ask for these again after an update. Builds you make yourself keep them.
+
+### Install with an AI agent
+
+An AI coding agent (Claude Code, Codex, Cursor) can install Slipstream for you with the one-line command above, or build it from source. Only you can grant the permissions, and they must go to **Slipstream**. Permission given to Terminal, VS Code or the agent itself does nothing for Slipstream.app.
 
 ## How it works
 
@@ -274,6 +291,22 @@ The first row is not AI reaction time. It works only for targets that keep one c
 `.build/debug/Slipstream shots <folder>` draws the app's windows into PNG files, light and dark, without opening any window. The pictures in this README come from it.
 
 </details>
+
+## FAQ
+
+**Do I need an API key?** Not with Ollama or LM Studio running a model on your Mac, or with your ChatGPT plan through Codex. For the best speed, a Claude key with Haiku is the quickest and one of the cheapest.
+
+**Where does my key go?** Into your login Keychain, and only to the provider it belongs to. It is never written to a file or a log.
+
+**Will it take over my mouse?** While it works, yes. Move the mouse, press a key, scroll, press Escape or say "stop", and it stops at once. "Work in the background" in Settings lets it act in your apps while you keep using the pointer.
+
+**Does it listen all the time?** Only while you hold the talk key, or after you double-tap it to keep listening. The sound is turned into text on the Mac and never leaves it.
+
+**Intel Mac?** Not supported. Slipstream is built for Apple silicon and macOS 26.
+
+**Do I need Xcode?** No. The Command Line Tools build and test everything.
+
+**It says a permission is missing, but I gave it.** After an update, macOS sometimes needs it again. Remove Slipstream from that list in System Settings > Privacy & Security, add it back, and restart Slipstream.
 
 ## Contributing
 
