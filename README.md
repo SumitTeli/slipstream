@@ -275,12 +275,6 @@ The first row is not AI reaction time. It works only for targets that keep one c
 
 </details>
 
-## Not done yet
-
-- No local vision model fallback.
-- No OSWorld or MacArena results yet.
-- Releases are not signed with a paid Apple Developer ID (see [Install](#install)).
-
 ## Contributing
 
 Bug reports with the exact words you said help most. See [CONTRIBUTING.md](CONTRIBUTING.md). Security problems: [SECURITY.md](SECURITY.md).
