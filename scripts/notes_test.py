@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Runs the real agent against a fake Claude: the notes of the app in front reach the request, another app's notes do not, and they stay out of the logs."""
-import http.server, json, os, subprocess, sys, tempfile, threading, uuid
+import tempfile, http.server, json, os, subprocess, sys, tempfile, threading, uuid
 
 def front():
     asn = subprocess.run(["lsappinfo", "front"], capture_output=True, text=True).stdout.strip()
@@ -26,9 +26,10 @@ threading.Thread(target=srv.serve_forever, daemon=True).start()
 notes = os.path.join(tempfile.mkdtemp(), "app-notes.json")
 def run(label, apps):
     json.dump({"version": 1, "apps": apps}, open(notes, "w"))
-    env = dict(os.environ, SLIPSTREAM_TEST_PORT=str(srv.server_port), ANTHROPIC_API_KEY="test-key", SLIPSTREAM_TEST_NOTES=notes)
+    env = dict(os.environ, SLIPSTREAM_TEST_PORT=str(srv.server_port), ANTHROPIC_API_KEY="test-key", SLIPSTREAM_TEST_NOTES=notes, SLIPSTREAM_LOG_DIR=logs)
     subprocess.run([sys.argv[1], "run", label + " thing please"], env=env, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=60)
     return prompts[-1] if prompts else ""
+logs = tempfile.mkdtemp(prefix="slipstream-notes-")
 bad = 0
 def check(name, good): 
     global bad; bad += not good; print("PASS" if good else "FAIL", name)
@@ -40,7 +41,7 @@ p = run("none", {"Some Other App": [other]})
 check("no notes for the front app means no notes block", other not in p and "The user's notes for" not in p)
 p = run("lookalike", {app + "x": [other]})
 check("a similar app name does not get the note", other not in p)
-log = os.path.expanduser("~/Library/Application Support/Slipstream/events.log")
+log = os.path.join(logs, "events.log")
 tail = open(log, errors="ignore").read()[-200000:] if os.path.exists(log) else ""
 check("notes never reach the log", mark not in tail and other not in tail)
 sys.exit(1 if bad else 0)

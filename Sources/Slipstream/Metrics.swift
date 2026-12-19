@@ -3,8 +3,13 @@ import SlipstreamCore
 
 /// Local timings only: names and milliseconds, never what was said or seen.
 enum Metrics {
-    static let file = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-        .appendingPathComponent("Slipstream/metrics.jsonl")
+    /// Runs against a fake server keep their logs apart, so the user's own log holds only what they did.
+    static let file: URL = {
+        let env = ProcessInfo.processInfo.environment
+        if let d = env["SLIPSTREAM_LOG_DIR"], d.hasPrefix("/") { return URL(fileURLWithPath: d).appendingPathComponent("metrics.jsonl") }
+        if env["SLIPSTREAM_TEST_PORT"] != nil { return FileManager.default.temporaryDirectory.appendingPathComponent("slipstream-test-logs/metrics.jsonl") }
+        return FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("Slipstream/metrics.jsonl")
+    }()
     private static let queue = DispatchQueue(label: "slipstream.metrics", qos: .utility)
 
     static func log(_ name: String, since t: Double) {
