@@ -111,6 +111,10 @@ p{margin:0 0 1em;max-width:62ch}
 .window .row1 + .row1{border-top:1px solid #E6ECEB}
 .window .row1 b{font-weight:600}.window .row1 span{color:var(--teal);font-weight:600}
 
+/* film */
+.film{margin-top:clamp(40px,5vw,64px);border-radius:24px;overflow:hidden;background:#020708;box-shadow:0 0 0 1px rgba(63,224,176,.18),0 40px 100px rgba(0,0,0,.45)}
+.film video{display:block;width:100%;height:auto;aspect-ratio:16/9}
+
 /* speeds */
 .lane{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:32px;padding:30px 0;align-items:start}
 .lane + .lane{border-top:1px solid rgba(13,26,30,.12)}
@@ -344,24 +348,11 @@ home = f'''
 }})();
 </script>
 
-<section class="chapter dark" id="try" aria-labelledby="tryh"><div class="frame split">
-<div><h2 id="tryh">Watch it work.</h2>
-<p class="lead">These are the real steps Slipstream printed on December 19, 2026. Click the pill and type your own request to see how it would run.</p></div>
-<div class="screen" id="screen">
-{WALL}
-<div class="menubar" aria-hidden="true"><span>Safari</span><span>File</span><span>Edit</span><span>View</span><span class="clock">Sat Dec 19</span></div>
-<div class="talk">
-<img class="orb" src="assets/logo.svg" alt="" width="42" height="42">
-<form class="pill" id="pill" autocomplete="off">
-<div class="waves" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-<label for="ask" class="sr">Try a request</label>
-<input id="ask" name="ask" placeholder="Type a request, like “scroll down” or “find flights to Tokyo”" maxlength="120">
-<button type="submit">Try</button>
-</form>
-<div class="steps" aria-live="polite"><div class="route" id="route">Watch a real run, or type your own.</div><div class="trace" id="trace"></div></div>
-</div>
-<div class="window hidden" id="win" aria-hidden="true"><div class="tb"><i></i><i></i><i></i><b id="wint"></b></div><div class="body" id="winb"></div></div>
-</div>
+<section class="chapter dark" id="try" aria-labelledby="tryh"><div class="frame">
+<div class="split top"><h2 id="tryh">Watch it work.</h2>
+<p class="lead" style="margin-top:0">Real runs on a Mac, one sentence each: it plays Skribbl, finds flights to Tokyo, filters to nonstop and draws a diagram. Nothing is staged.</p></div>
+<div class="film"><video controls autoplay muted loop playsinline preload="metadata" poster="assets/launch.jpg" width="1280" height="720" aria-label="Slipstream launch video: real runs of Skribbl, Google Flights and Excalidraw"><source src="assets/launch.mp4" type="video/mp4"></video></div>
+<p class="cap">Music: “Voxel Revolution” by Kevin MacLeod (incompetech.com), licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Press play with sound on to hear it.</p>
 </div></section>
 
 <section class="chapter fog" aria-labelledby="speed"><div class="frame split top">
@@ -487,6 +478,7 @@ home = f'''
       return ['Full agent: a game, canvas or video needs a picture of the screen', ['Looks at the screen', 'Acts, then looks again']];
     return ['fast', ['Reads the controls and text on screen', 'Plans the clicks and typing', 'Checks it worked']];
   }}
+  if (pill) {{
   ask.addEventListener('focus', () => {{ userTyped = true; clear(); pill.classList.remove('listening'); }});
   ask.addEventListener('input', () => pill.classList.toggle('listening', ask.value.length > 0));
   pill.addEventListener('submit', e => {{
@@ -497,6 +489,7 @@ home = f'''
   }});
   const io = new IntersectionObserver(es => es.forEach(e => {{ if (e.isIntersecting && !userTyped && !timer.length) loop(); }}));
   io.observe($('screen'));
+  }}
   // Provider names light up one at a time.
   const names = [...document.querySelectorAll('#names span')]; let n = 0;
   if (!still && names.length) setInterval(() => {{ names.forEach(x => x.classList.remove('lit')); names[n++ % names.length].classList.add('lit'); }}, 1400);
