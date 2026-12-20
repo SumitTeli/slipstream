@@ -52,7 +52,7 @@
 <text class="acts" font-size="15" opacity=".42" dy="-8"><textPath href="#out3" data-speed="18">Press ctrl+Tab · Scroll down · Quit Brave · Done · </textPath></text></g>
 </g>
 </svg>
-<div class="h-pill" id="hpill"><img class="h-orb" src="assets/logo.svg" alt="" width="52" height="52"><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i></div><span>find flights to Tokyo next Friday</span></div>
+<div class="h-pill" id="hpill"><img class="h-orb" src="assets/logo.svg" alt="" width="52" height="52"><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i></div><span id="hsay">find flights to Tokyo next Friday</span></div>
 </div>
 <div class="frame">
 <div class="ctas"><a class="btn go" href="https://github.com/SumitTeli/slipstream/releases">Download for Mac</a><a class="btn ghost" href="https://github.com/SumitTeli/slipstream">Read the code on GitHub</a></div>
@@ -87,7 +87,28 @@
       tp.appendChild(an); an.beginElement();
     });
   }
-  document.fonts.ready.then(() => { fit(); flow(); });
+  // The pill says one real request after another, then Slipstream's own reply.
+  const SAY = [
+    ['find flights to Tokyo next Friday', 'Flights Los Angeles to Tokyo, results loading'],
+    ['only nonstop', 'Showing nonstop flights only'],
+    ['draw how a website works', 'Done: Browser, Server and Database'],
+    ['next tab', 'Done, with no AI call'],
+    ['write a packing list for a beach weekend', 'Packing list is written'],
+    ['play skribbl', 'SlipStream guessed the word!'],
+  ];
+  const say = document.getElementById('hsay');
+  let n = 0;
+  function speak() {
+    const [q, a] = SAY[n++ % SAY.length]; let i = 0;
+    say.classList.remove('reply'); say.classList.add('typing'); pill.classList.remove('quiet'); say.textContent = '';
+    const t = setInterval(() => {
+      say.textContent = q.slice(0, ++i); fit();
+      if (i >= q.length) { clearInterval(t); setTimeout(() => {
+        say.classList.remove('typing'); say.classList.add('reply'); pill.classList.add('quiet'); say.textContent = a; fit();
+        setTimeout(speak, 1900); }, 600); }
+    }, 45);
+  }
+  document.fonts.ready.then(() => { fit(); flow(); if (!still) setTimeout(speak, 1800); });
   addEventListener('resize', fit);
 })();
 </script>

@@ -60,9 +60,13 @@ p{margin:0 0 1em;max-width:62ch}
 .stage text{font-family:var(--sans);font-weight:500;text-rendering:geometricPrecision}
 .stage .words{fill:#EAF2F1}
 .stage .acts{fill:var(--mint);font-family:var(--mono);letter-spacing:-.01em}
-.h-pill{position:absolute;left:50%;top:170px;transform:translate(-50%,-50%);display:flex;align-items:center;gap:16px;height:60px;padding:0 28px 0 24px;background:#020708;border-radius:999px;white-space:nowrap;
+.h-pill{position:absolute;left:50%;top:170px;transform:translate(-50%,-50%);display:flex;align-items:center;gap:16px;height:60px;min-width:520px;padding:0 28px 0 24px;background:#020708;border-radius:999px;white-space:nowrap;
   box-shadow:0 0 0 1px rgba(63,224,176,.22),0 20px 60px rgba(0,0,0,.55),0 0 90px rgba(63,224,176,.16)}
-.h-pill span{font-weight:500;font-size:18px;letter-spacing:-.01em;color:#fff}
+.h-pill span{font-weight:500;font-size:18px;letter-spacing:-.01em;color:#fff;transition:color .3s var(--ease)}
+.h-pill span.reply{color:var(--mint)}
+.h-pill span.typing::after{content:"";display:inline-block;width:2px;height:1.05em;margin-left:2px;vertical-align:-3px;background:var(--mint);animation:caret 1s steps(1) infinite}
+@keyframes caret{50%{opacity:0}}
+.h-pill.quiet .bars i{animation-play-state:paused}
 .h-orb{position:absolute;right:calc(100% + 16px);top:50%;width:52px;height:52px;margin-top:-26px;filter:drop-shadow(0 8px 22px rgba(63,224,176,.45))}
 .bars{display:flex;gap:4px;align-items:center;height:26px}
 .bars i{width:4px;height:26px;border-radius:2px;background:var(--mint);transform:scaleY(.25);animation:wv 1.1s cubic-bezier(.45,0,.55,1) infinite;will-change:transform}
@@ -218,7 +222,7 @@ article .tablewrap table{min-width:640px}
   .hero h1 span{white-space:normal}
   .stage{height:300px}
   .stage svg{transform:scale(.5);transform-origin:720px 210px}
-  .h-pill{height:50px;padding:0 18px 0 16px;gap:12px}.h-pill span{font-size:14.5px}
+  .h-pill{height:50px;padding:0 18px 0 16px;gap:12px;min-width:0;max-width:calc(100vw - 32px)}.h-pill span{overflow:hidden;text-overflow:ellipsis}.h-pill span{font-size:14.5px}
   .h-orb{display:none}
   .cmd{flex-direction:column}.cmd button{height:48px}
 }
@@ -332,7 +336,7 @@ home = f'''
 <text class="acts" font-size="15" opacity=".42" dy="-8"><textPath href="#out3" data-speed="18">Press ctrl+Tab · Scroll down · Quit Brave · Done · </textPath></text></g>
 </g>
 </svg>
-<div class="h-pill" id="hpill"><img class="h-orb" src="assets/logo.svg" alt="" width="52" height="52"><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i></div><span>find flights to Tokyo next Friday</span></div>
+<div class="h-pill" id="hpill"><img class="h-orb" src="assets/logo.svg" alt="" width="52" height="52"><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i></div><span id="hsay">find flights to Tokyo next Friday</span></div>
 </div>
 <div class="frame">
 <div class="ctas"><a class="btn go" href="{REPO}/releases">Download for Mac</a><a class="btn ghost" href="{REPO}">Read the code on GitHub</a></div>
@@ -367,7 +371,28 @@ home = f'''
       tp.appendChild(an); an.beginElement();
     }});
   }}
-  document.fonts.ready.then(() => {{ fit(); flow(); }});
+  // The pill says one real request after another, then Slipstream's own reply.
+  const SAY = [
+    ['find flights to Tokyo next Friday', 'Flights Los Angeles to Tokyo, results loading'],
+    ['only nonstop', 'Showing nonstop flights only'],
+    ['draw how a website works', 'Done: Browser, Server and Database'],
+    ['next tab', 'Done, with no AI call'],
+    ['write a packing list for a beach weekend', 'Packing list is written'],
+    ['play skribbl', 'SlipStream guessed the word!'],
+  ];
+  const say = document.getElementById('hsay');
+  let n = 0;
+  function speak() {{
+    const [q, a] = SAY[n++ % SAY.length]; let i = 0;
+    say.classList.remove('reply'); say.classList.add('typing'); pill.classList.remove('quiet'); say.textContent = '';
+    const t = setInterval(() => {{
+      say.textContent = q.slice(0, ++i); fit();
+      if (i >= q.length) {{ clearInterval(t); setTimeout(() => {{
+        say.classList.remove('typing'); say.classList.add('reply'); pill.classList.add('quiet'); say.textContent = a; fit();
+        setTimeout(speak, 1900); }}, 600); }}
+    }}, 45);
+  }}
+  document.fonts.ready.then(() => {{ fit(); flow(); if (!still) setTimeout(speak, 1800); }});
   addEventListener('resize', fit);
 }})();
 </script>
