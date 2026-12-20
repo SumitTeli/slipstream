@@ -5,10 +5,10 @@
 Hold a key, say what you want, and Slipstream clicks, types, opens apps and finds files for you, using the AI you choose.
 Free, open source, and your voice never leaves your Mac.
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-3FE0B0)](LICENSE)
-![macOS 26](https://img.shields.io/badge/macOS-26%2B-black?logo=apple)
-![Apple silicon](https://img.shields.io/badge/Apple%20silicon-arm64-555)
-![Swift 6](https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/license-MIT-3FE0B0?style=flat-square)](LICENSE)
+![macOS 26](https://img.shields.io/badge/macOS-26%2B-black?logo=apple&style=flat-square)
+![Apple silicon](https://img.shields.io/badge/Apple%20silicon-arm64-555?style=flat-square)
+![Swift 6](https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white&style=flat-square)
 [![Tests](https://github.com/SumitTeli/slipstream/actions/workflows/test.yml/badge.svg)](https://github.com/SumitTeli/slipstream/actions/workflows/test.yml)
 
 [Install](#install) · [What it can do](#what-it-can-do) · [Compared](#slipstream-compared) · [FAQ](#faq) · [How it works](#how-it-works) · [Privacy](#what-leaves-your-mac) · [Safety](#safety) · [Contributing](CONTRIBUTING.md)
@@ -16,8 +16,8 @@ Free, open source, and your voice never leaves your Mac.
 </div>
 
 <p align="center">
-  <img src="docs/images/demo-draw.gif" width="820" alt="Someone says &quot;Draw the ocean&quot; during a skribbl.io game. Slipstream draws three blue waves and the other players guess the word.">
-  <br><sub><i>"Draw the ocean." Slipstream takes its turn in a live skribbl.io game, and the other players guess it.</i></sub>
+  <img src="docs/images/demo-hero.gif" width="880" alt="Four real requests: Slipstream plays skribbl.io, finds flights to Tokyo, filters to nonstop, and draws a diagram in Excalidraw.">
+  <br><sub><i>Real runs, one sentence each: "Play Skribbl." "Find flights to Tokyo next Friday." "Only nonstop." "Draw how a website works."</i></sub>
 </p>
 
 ## Just say it
@@ -29,6 +29,13 @@ Free, open source, and your voice never leaves your Mac.
 > **"Show me how to export this as a PDF."** *(it points, you click)*
 > **"Tell me when the download finishes."**
 > **"Keep score of this game."**
+
+<table>
+<tr>
+<td width="50%" align="center"><img src="docs/images/demo-flights.gif" alt="Slipstream opening Google Flights from Los Angeles to Tokyo and filtering to nonstop flights"><br><sub><i>"Find flights to Tokyo next Friday." then "Only nonstop."</i></sub></td>
+<td width="50%" align="center"><img src="docs/images/demo-diagram.gif" alt="Slipstream drawing a browser, server and database diagram in Excalidraw, then coloring each box"><br><sub><i>"Draw how a website works." then "Give each box a different color."</i></sub></td>
+</tr>
+</table>
 
 <table>
 <tr>
@@ -48,6 +55,8 @@ Free, open source, and your voice never leaves your Mac.
 <td align="center"><img src="docs/images/demo-typeracer.gif" alt="Slipstream opening TypeRacer, joining a race and typing the passage"><br><sub><i>"Open TypeRacer in Chrome." "Enter a race and play." (countdown sped up)</i></sub></td>
 </tr>
 </table>
+
+---
 
 ## What it can do
 
@@ -90,11 +99,15 @@ Send, Delete, Buy, Publish, quitting apps and running commands always ask first.
 <td valign="top">
 
 ### ✏️ Draws on your screen
+
+<p align="center"><img src="docs/images/demo-draw.gif" width="640" alt="Slipstream drawing three blue waves in a live skribbl.io game"><br><sub><i>"Draw the ocean." in a live skribbl.io game.</i></sub></p>
 Labels, arrows, circles, notes, whole pictures. Labels on a moving thing follow it.
 
 </td>
 </tr>
 </table>
+
+---
 
 ## Slipstream compared
 
@@ -108,6 +121,8 @@ Labels, arrows, circles, notes, whole pictures. Labels on a moving thing follow 
 | Price | Free, you pay your model usage | ChatGPT Pro | Free, you pay your model usage |
 
 As each project describes itself, December 2026. "—" means we could not check it.
+
+---
 
 ## Install
 
@@ -149,6 +164,8 @@ Because releases are not signed with a Developer ID, macOS may ask for these aga
 
 An AI coding agent (Claude Code, Codex, Cursor) can install Slipstream for you with the one-line command above, or build it from source. Only you can grant the permissions, and they must go to **Slipstream**. Permission given to Terminal, VS Code or the agent itself does nothing for Slipstream.app.
 
+---
+
 ## How it works
 
 ```mermaid
@@ -183,6 +200,8 @@ Slipstream is a fast bridge: the AI does the thinking, and Slipstream gives it e
 
 </details>
 
+---
+
 ## What leaves your Mac
 
 - **Your voice never does.** It is turned into text on the Mac.
@@ -194,11 +213,15 @@ Slipstream is a fast bridge: the AI does the thinking, and Slipstream gives it e
 <img src="docs/images/notice-dark.png" alt="The notice shown before anything is sent" width="420">
 </p>
 
+---
+
 ## Safety
 
 Slipstream asks before it presses things like Send, Delete, Buy or Publish, before Return in chat apps and terminals, and before quitting an app. It refuses to type in password fields. These rules match English words on labelled controls. An unlabelled button or another language can get past them, so watch it work.
 
 Most AI requests send the provider you picked the titles of your open windows, plus the names of controls and the text in the window in front; harder ones also send a screenshot of that display, sometimes before you finish speaking when the window is a camera, video or canvas. You can turn page text off, and list private apps and sites whose contents are never read. A screenshot shows the whole display, so a private window beside the one you are using can still appear in it. Whatever is visible is included, so hide secrets first. Speech stays on the Mac. Timings are kept in a local file that never contains what was said or seen.
+
+---
 
 ## Using it
 
@@ -249,6 +272,8 @@ Say "show me how to export this as a PDF". It draws a numbered box on the next t
 
 </details>
 
+---
+
 ## Speed test
 
 Click a square that jumps around a 16x16 grid for 60 seconds (`scripts/reflex_bench.py`, M3 Pro, one run each, December 15, 2026):
@@ -292,6 +317,8 @@ The first row is not AI reaction time. It works only for targets that keep one c
 
 </details>
 
+---
+
 ## FAQ
 
 **Do I need an API key?** Not with Ollama or LM Studio running a model on your Mac, or with your ChatGPT plan through Codex. For the best speed, a Claude key with Haiku is the quickest and one of the cheapest.
@@ -308,9 +335,13 @@ The first row is not AI reaction time. It works only for targets that keep one c
 
 **It says a permission is missing, but I gave it.** After an update, macOS sometimes needs it again. Remove Slipstream from that list in System Settings > Privacy & Security, add it back, and restart Slipstream.
 
+---
+
 ## Contributing
 
 Bug reports with the exact words you said help most. See [CONTRIBUTING.md](CONTRIBUTING.md). Security problems: [SECURITY.md](SECURITY.md).
+
+---
 
 ## License
 
