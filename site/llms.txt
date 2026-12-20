@@ -1,0 +1,24 @@
+# Slipstream
+
+> Slipstream is a free, open-source (MIT) macOS app you talk to. Hold a key, say what you want, and it clicks, types, opens apps and finds files for you using the AI you choose. Speech is turned into text on the Mac and never sent.
+
+- Platform: macOS 26 or later, Apple silicon
+- Models: Claude, OpenAI, Gemini, Groq, OpenRouter, DeepSeek, Ollama, LM Studio, any compatible server, or a ChatGPT plan through Codex
+- Price: free; users pay their own model usage, or nothing with a local model
+- Everyday commands ("scroll down", "next tab", "close Brave") run with no AI call
+- Safety: asks before Send, Delete, Buy, Publish, quitting apps and running commands; never types into password fields; stops when the user moves the mouse or presses a key
+- Install: `curl -fsSL https://raw.githubusercontent.com/SumitTeli/slipstream/main/scripts/install.sh | bash`
+
+## Pages
+- [Home](https://sumitteli.github.io/slipstream/)
+- [Free open-source OpenAI Skydive alternative](https://sumitteli.github.io/slipstream/openai-skydive-alternative/)
+- [AI voice control for Mac](https://sumitteli.github.io/slipstream/voice-control-mac/)
+- [Blog](https://sumitteli.github.io/slipstream/blog/)
+- [Why Slipstream turns your voice into text on your Mac](https://sumitteli.github.io/slipstream/blog/your-voice-stays-on-your-mac/)
+- [Most Mac requests do not need an AI call](https://sumitteli.github.io/slipstream/blog/instant-commands-no-ai/)
+- [Use Claude, ChatGPT, Gemini or a local model to control your Mac](https://sumitteli.github.io/slipstream/blog/use-any-ai-model-on-mac/)
+- [AI that uses your Mac: Slipstream, OpenAI Skydive, DeskDive and Freefall](https://sumitteli.github.io/slipstream/blog/ai-computer-use-mac-compared/)
+
+## Source
+- [GitHub repository](https://github.com/SumitTeli/slipstream)
+- [Releases](https://github.com/SumitTeli/slipstream/releases)

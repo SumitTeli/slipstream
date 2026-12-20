@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sumitteli.github.io/slipstream/sitemap.xml

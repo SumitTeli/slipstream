@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slipstream: talk to your Mac, it does the work (free, open source)</title>
+<meta name="description" content="Slipstream is a free, open-source Mac app you control with your voice. It clicks, types, opens apps and finds files using Claude, OpenAI, Gemini or a local model. Your voice never leaves your Mac.">
+<link rel="canonical" href="https://sumitteli.github.io/slipstream/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Slipstream">
+<meta property="og:title" content="Slipstream: talk to your Mac, it does the work (free, open source)"><meta property="og:description" content="Slipstream is a free, open-source Mac app you control with your voice. It clicks, types, opens apps and finds files using Claude, OpenAI, Gemini or a local model. Your voice never leaves your Mac.">
+<meta property="og:url" content="https://sumitteli.github.io/slipstream/"><meta property="og:image" content="https://sumitteli.github.io/slipstream/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Slipstream: talk to your Mac, it does the work (free, open source)">
+<meta name="twitter:description" content="Slipstream is a free, open-source Mac app you control with your voice. It clicks, types, opens apps and finds files using Claude, OpenAI, Gemini or a local model. Your voice never leaves your Mac."><meta name="twitter:image" content="https://sumitteli.github.io/slipstream/assets/og.jpg">
+<meta name="theme-color" content="#061418">
+<link rel="icon" href="./assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Slipstream", "applicationCategory": "UtilitiesApplication", "operatingSystem": "macOS 26 (Apple silicon)", "description": "Free, open-source Mac app you talk to. Hold a key, say what you want, and it clicks, types, opens apps and finds files using the AI you choose. Speech is turned into text on the Mac.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "license": "https://opensource.org/licenses/MIT", "url": "https://sumitteli.github.io/slipstream/", "downloadUrl": "https://github.com/SumitTeli/slipstream/releases", "codeRepository": "https://github.com/SumitTeli/slipstream", "image": "https://sumitteli.github.io/slipstream/assets/og.jpg"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Slipstream free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Slipstream is free and open source under the MIT license. You pay only for the AI model you choose, or nothing if you run a model on your own Mac with Ollama or LM Studio."}}, {"@type": "Question", "name": "Does my voice leave my Mac?", "acceptedAnswer": {"@type": "Answer", "text": "No. Speech is turned into text on the Mac with Apple's on-device speech recognition. The sound is never sent anywhere."}}, {"@type": "Question", "name": "Which AI models does it work with?", "acceptedAnswer": {"@type": "Answer", "text": "Claude, OpenAI, Gemini, Groq, OpenRouter, DeepSeek, Ollama or LM Studio on your own Mac, any compatible server, or your ChatGPT plan through Codex."}}, {"@type": "Question", "name": "Do I need an API key?", "acceptedAnswer": {"@type": "Answer", "text": "Not with Ollama or LM Studio running a model on your Mac, or with your ChatGPT plan through Codex. For the best speed, a Claude key with Haiku is the quickest and one of the cheapest."}}, {"@type": "Question", "name": "Will it take over my mouse?", "acceptedAnswer": {"@type": "Answer", "text": "While it works, yes. Move the mouse, press a key, scroll, press Escape or say \"stop\", and it stops at once."}}, {"@type": "Question", "name": "Is it safe?", "acceptedAnswer": {"@type": "Answer", "text": "It asks before it presses things like Send, Delete, Buy or Publish, before quitting an app and before running commands, and it never types into password fields. These rules run on the Mac. They match English words on labelled controls, so watch it work."}}, {"@type": "Question", "name": "Which Macs does it run on?", "acceptedAnswer": {"@type": "Answer", "text": "Apple silicon Macs with macOS 26 or later. Intel Macs are not supported."}}, {"@type": "Question", "name": "Is it an OpenAI Skydive alternative?", "acceptedAnswer": {"@type": "Answer", "text": "It does a similar job: you ask in plain words and it uses your Mac for you. Unlike Skydive it is open source, works with many AI providers including local models, and does not need a ChatGPT Pro plan."}}]}</script>
+</head><body class="home">
+<header class="bar"><div class="frame barin">
+<a class="mark" href="./"><img src="./assets/logo.svg" alt="" width="26" height="26">Slipstream</a>
+<nav><a class="hide" href="./#runs">Real runs</a><a class="hide" href="./openai-skydive-alternative/">Skydive alternative</a><a href="./blog/">Blog</a><a class="hide" href="https://github.com/SumitTeli/slipstream">GitHub</a><a class="navdl" href="https://github.com/SumitTeli/slipstream/releases">Download</a></nav>
+</div></header>
+<main>
+
+<section class="hero" aria-labelledby="h">
+<div class="frame copy">
+<h1 id="h"><span>Talk to your Mac.</span> <span>It does the work.</span></h1>
+<p class="lead">Say what you want. Slipstream clicks, types and opens things for you, with the AI you choose. Your voice never leaves your Mac.</p>
+</div>
+<div class="stage" aria-hidden="true">
+<svg id="streams" viewBox="0 0 1440 420">
+<defs>
+<path id="in1" d="M-60 40 C 200 30, 330 210, 470 210"/>
+<path id="in2" d="M-60 210 L 470 210"/>
+<path id="in3" d="M-60 385 C 200 395, 330 210, 470 210"/>
+<path id="out1" d="M906 210 C 1080 210, 1220 40, 1500 30"/>
+<path id="out2" d="M906 210 L 1500 210"/>
+<path id="out3" d="M906 210 C 1080 210, 1220 380, 1500 392"/>
+<linearGradient id="fade" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".18" stop-color="#fff"/><stop offset=".82" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="420"><rect width="1440" height="420" fill="url(#fade)"/></mask>
+<linearGradient id="inF" gradientUnits="userSpaceOnUse" x1="270" x2="450" y1="0" y2="0"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+<linearGradient id="outF" gradientUnits="userSpaceOnUse" x1="920" x2="1080" y1="0" y2="0"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#fff"/></linearGradient>
+<mask id="mi" maskUnits="userSpaceOnUse" x="-100" y="0" width="1640" height="420"><rect x="-100" width="1640" height="420" fill="url(#inF)"/></mask>
+<mask id="mo" maskUnits="userSpaceOnUse" x="-100" y="0" width="1640" height="420"><rect x="-100" width="1640" height="420" fill="url(#outF)"/></mask>
+</defs>
+<g mask="url(#m)">
+<g fill="none" stroke="#3FE0B0" stroke-opacity=".16" stroke-width="1.25"><use href="#in1"/><use href="#in2"/><use href="#in3"/><use href="#out1"/><use href="#out2"/><use href="#out3"/></g>
+<g mask="url(#mi)"><text class="words" font-size="21" opacity=".5" dy="-8"><textPath href="#in1" data-speed="24">play skribbl · draw how a website works · tell me when the download finishes · </textPath></text>
+<text class="words" font-size="25" opacity=".95" dy="-10"><textPath href="#in2" data-speed="34">find flights to Tokyo next Friday · only nonstop · scroll down · close Brave · </textPath></text>
+<text class="words" font-size="19" opacity=".42" dy="-8"><textPath href="#in3" data-speed="20">open YouTube and play some lo-fi · next tab · make a folder called Trip · </textPath></text></g>
+<g mask="url(#mo)"><text class="acts" font-size="16" opacity=".5" dy="-8"><textPath href="#out1" data-speed="22">Open excalidraw.com · Paste · Press shift+1 · Checking · Done · </textPath></text>
+<text class="acts" font-size="19" opacity=".95" dy="-10"><textPath href="#out2" data-speed="32">Open www.google.com · Press element 29 · Press element 11 · Checking · Showing nonstop flights only · </textPath></text>
+<text class="acts" font-size="15" opacity=".42" dy="-8"><textPath href="#out3" data-speed="18">Press ctrl+Tab · Scroll down · Quit Brave · Done · </textPath></text></g>
+</g>
+</svg>
+<div class="h-pill" id="hpill"><img class="h-orb" src="assets/logo.svg" alt="" width="52" height="52"><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i></div><span>find flights to Tokyo next Friday</span></div>
+</div>
+<div class="frame">
+<div class="ctas"><a class="btn go" href="https://github.com/SumitTeli/slipstream/releases">Download for Mac</a><a class="btn ghost" href="https://github.com/SumitTeli/slipstream">Read the code on GitHub</a></div>
+<p class="note">Free and open source · macOS 26 on Apple silicon</p>
+</div>
+</section>
+<script>
+(() => {
+  // Streams end exactly at the drop and start exactly at the pill, whatever the font measures.
+  const svg = document.getElementById('streams'), pill = document.getElementById('hpill');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function fit() {
+    const r = svg.getBoundingClientRect(), p = pill.getBoundingClientRect(), k = 1440 / r.width;
+    const orb = pill.querySelector('.h-orb'), o = getComputedStyle(orb).display !== 'none' ? orb.getBoundingClientRect() : p;
+    const L = (o.left - r.left) * k - 6, R = (p.right - r.left) * k + 6, Y = ((p.top + p.bottom) / 2 - r.top) * k;
+    const set = (id, d) => document.getElementById(id).setAttribute('d', d);
+    set('in1', `M-60 40 C 200 30, ${L - 140} ${Y}, ${L} ${Y}`); set('in2', `M-60 ${Y} L ${L} ${Y}`); set('in3', `M-60 385 C 200 395, ${L - 140} ${Y}, ${L} ${Y}`);
+    set('out1', `M${R} ${Y} C ${R + 170} ${Y}, 1220 40, 1500 30`); set('out2', `M${R} ${Y} L 1500 ${Y}`); set('out3', `M${R} ${Y} C ${R + 170} ${Y}, 1220 380, 1500 392`);
+    const g = (id, a, b) => { const e = document.getElementById(id); e.setAttribute('x1', a); e.setAttribute('x2', b); };
+    g('inF', L - 190, L - 20); g('outF', R + 20, R + 170);
+  }
+  function flow() {
+    svg.querySelectorAll('textPath').forEach(tp => {
+      const unit = tp.dataset.unit || (tp.dataset.unit = tp.textContent);
+      tp.textContent = unit; const len = tp.parentNode.getComputedTextLength();
+      tp.textContent = unit.repeat(Math.ceil(2400 / len) + 1);
+      tp.setAttribute('startOffset', -len);
+      if (still) return;
+      const an = document.createElementNS('http://www.w3.org/2000/svg', 'animate');
+      an.setAttribute('attributeName', 'startOffset'); an.setAttribute('from', -len); an.setAttribute('to', 0);
+      an.setAttribute('dur', (len / +tp.dataset.speed).toFixed(2) + 's'); an.setAttribute('repeatCount', 'indefinite');
+      tp.appendChild(an); an.beginElement();
+    });
+  }
+  document.fonts.ready.then(() => { fit(); flow(); });
+  addEventListener('resize', fit);
+})();
+</script>
+
+<section class="chapter dark" id="try" aria-labelledby="tryh"><div class="frame split">
+<div><h2 id="tryh">Watch it work.</h2>
+<p class="lead">These are the real steps Slipstream printed on December 19, 2026. Click the pill and type your own request to see how it would run.</p></div>
+<div class="screen" id="screen">
+<svg class="wall" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<rect width="1200" height="640" fill="#2E4B5C"/>
+<g fill="none" stroke="#3FE0B0" stroke-linecap="round">
+<path d="M-40 520 C 240 470, 420 560, 700 500 S 1100 420, 1260 470" stroke-opacity=".55" stroke-width="2"/>
+<path d="M-40 552 C 260 500, 440 590, 720 530 S 1110 450, 1260 500" stroke-opacity=".35" stroke-width="2"/>
+<path d="M-40 584 C 280 530, 460 620, 740 560 S 1120 480, 1260 530" stroke-opacity=".22" stroke-width="2"/>
+<path d="M-40 616 C 300 560, 480 650, 760 590 S 1130 510, 1260 560" stroke-opacity=".12" stroke-width="2"/>
+</g></svg>
+<div class="menubar" aria-hidden="true"><span>Safari</span><span>File</span><span>Edit</span><span>View</span><span class="clock">Sat Dec 19</span></div>
+<div class="talk">
+<img class="orb" src="assets/logo.svg" alt="" width="42" height="42">
+<form class="pill" id="pill" autocomplete="off">
+<div class="waves" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<label for="ask" class="sr">Try a request</label>
+<input id="ask" name="ask" placeholder="Type a request, like “scroll down” or “find flights to Tokyo”" maxlength="120">
+<button type="submit">Try</button>
+</form>
+<div class="steps" aria-live="polite"><div class="route" id="route">Watch a real run, or type your own.</div><div class="trace" id="trace"></div></div>
+</div>
+<div class="window hidden" id="win" aria-hidden="true"><div class="tb"><i></i><i></i><i></i><b id="wint"></b></div><div class="body" id="winb"></div></div>
+</div>
+</div></section>
+
+<section class="chapter fog" aria-labelledby="speed"><div class="frame split top">
+<div><h2 id="speed">Most of what you ask needs no AI at all.</h2></div>
+<div class="scale">
+<div class="lane"><div class="say">“Next tab.”</div><div><div class="t">Instant, on your Mac</div><p>Everyday requests like scroll, close, next tab, zoom or go to a site run straight away with no AI call.</p><div class="track"><i style="width:3%"></i></div></div></div>
+<div class="lane"><div class="say">“Find flights to Tokyo.”</div><div><div class="t">Fast lane, about 0.4 s</div><p>A small text-only call reads the names of buttons and fields instead of a picture, and starts during your last words.</p><div class="track"><i style="width:22%"></i></div></div></div>
+<div class="lane"><div class="say">“Play Skribbl.”</div><div><div class="t">Full agent, with a screenshot</div><p>Only when the words on screen are not enough, like a game, a canvas or a video, does it add a picture of the screen.</p><div class="track"><i style="width:68%"></i></div></div></div>
+</div>
+</div></section>
+
+<section class="chapter" id="runs" aria-labelledby="real"><div class="frame">
+<h2 id="real">Real runs, one sentence each.</h2>
+<div class="runs">
+<div class="run"><div class="say-block"><div class="q">“Find flights to Tokyo next Friday.” Then “Only nonstop.”</div>
+<div class="trace">Open www.google.com<br>Press element 29<br>Press element 11<br>Checking<br><span class="done">Showing nonstop flights only</span></div></div>
+<video autoplay muted loop playsinline preload="none" poster="assets/flights.jpg" width="960" height="540" aria-label="Slipstream opening Google Flights from Los Angeles to Tokyo and filtering to nonstop flights"><source src="assets/flights.mp4" type="video/mp4"></video></div>
+<div class="run"><div class="say-block"><div class="q">“Draw how a website works.” Then “Give each box a different color.”</div>
+<div class="trace">Open excalidraw.com<br>Paste<br>Press shift+1<br>Checking<br><span class="done">Done: Browser, Server and Database, with four labelled arrows.</span></div></div>
+<video autoplay muted loop playsinline preload="none" poster="assets/diagram.jpg" width="960" height="540" aria-label="Slipstream drawing a browser, server and database diagram in Excalidraw"><source src="assets/diagram.mp4" type="video/mp4"></video></div>
+<div class="run"><div class="say-block"><div class="q">“Play Skribbl.” It takes its turn and the other players guess.</div>
+<p>Games, canvases and video need eyes, so this is the full agent at work. It keeps looking and acting until you say stop, and hands control straight back if you touch the mouse.</p></div>
+<video autoplay muted loop playsinline preload="none" poster="assets/skribbl.jpg" width="960" height="540" aria-label="Slipstream drawing its word in a live skribbl.io game, then guessing another player's word"><source src="assets/skribbl.mp4" type="video/mp4"></video></div>
+</div>
+</div></section>
+
+<section class="chapter mintfield" aria-labelledby="ai"><div class="frame">
+<h2 id="ai" class="sr">Works with the AI you choose</h2>
+<p class="names" id="names">Use <span>Claude</span>, <span>OpenAI</span>, <span>Gemini</span>, <span>Groq</span>, <span>OpenRouter</span>, <span>DeepSeek</span>, <span>Ollama</span>, <span>LM Studio</span>, any compatible server, or <span>your ChatGPT plan</span>.</p>
+<p style="margin-top:28px;font-size:var(--s-lead);max-width:46ch">Your key, your choice, kept in your Keychain. With Ollama or LM Studio on your Mac, nothing leaves your computer at all.</p>
+</div></section>
+
+<section class="chapter dark" aria-labelledby="trust"><div class="frame">
+<h2 id="trust">Your voice stays here. Risky steps wait for you.</h2>
+<div class="facts" style="margin-top:44px">
+<div><h3>What leaves your Mac</h3><ul>
+<li>Your voice never does. Apple's on-device speech turns it into text while you talk.</li>
+<li>To the AI provider you pick, with your own key: what you said as text, the window in front with its controls and text, the titles of other windows and, for harder requests, a screenshot.</li>
+<li>No account, no analytics, no server of ours. History is off unless you turn it on.</li></ul></div>
+<div><h3>What it asks first</h3><ul>
+<li>Send, Delete, Buy, Publish, quitting apps and running commands always ask before they happen.</li>
+<li>It never types into password fields.</li>
+<li>Move the mouse, press a key or say “stop”, and it stops at once.</li>
+<li>These rules run on the Mac and match English words on labelled controls, so watch it work.</li></ul></div>
+</div>
+</div></section>
+
+<section class="chapter" aria-labelledby="cmp"><div class="frame">
+<h2 id="cmp">How it compares.</h2>
+<div class="tablewrap"><table>
+<tr><th></th><th>Slipstream</th><th>OpenAI Skydive</th><th>DeskDive</th><th>Freefall</th></tr>
+<tr><td>Open source</td><td>Yes, MIT</td><td>No</td><td>Yes, MIT or Apache-2.0</td><td>Yes, MIT</td></tr>
+<tr><td>AI models</td><td>Claude, OpenAI, Gemini, Groq, OpenRouter, DeepSeek, Ollama, LM Studio, any compatible server, or your ChatGPT plan</td><td>OpenAI only</td><td>Any: DeepSeek, Gemini, Ollama, Anthropic, any OpenAI-compatible server</td><td>OpenAI, Anthropic, Gemini, OpenRouter, local</td></tr>
+<tr><td>Your voice</td><td>Turned into text on the Mac, never sent</td><td>—</td><td>Realtime voice APIs, or Whisper you run yourself</td><td>Sent to a speech service unless a local speech model is picked</td></tr>
+<tr><td>Everyday commands with no AI call</td><td>Yes</td><td>—</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Works with coding agents (MCP)</td><td>Not yet</td><td>—</td><td>Yes</td><td>—</td></tr>
+<tr><td>Platforms</td><td>macOS 26, Apple silicon</td><td>macOS</td><td>macOS, Windows, Linux</td><td>macOS; Windows and Linux in preview</td></tr>
+<tr><td>Price</td><td>Free, you pay your model usage</td><td>ChatGPT Pro</td><td>Free, you pay your model usage</td><td>Free, you pay your model usage</td></tr>
+</table>
+</div>
+<p class="cap">As each project describes itself, December 2026. “—” means we could not check it. Respect to everyone building in this space: <a href="https://github.com/lymvista/DeskDive">DeskDive</a> and <a href="https://github.com/walidboulanouar/freefall">Freefall</a> are open source projects made with a lot of care. If one fits you better, use it.</p>
+</div></section>
+
+<section class="chapter fog" aria-labelledby="faq"><div class="frame">
+<h2 id="faq">Questions people ask.</h2>
+<div style="margin-top:36px"><div class="qa"><h3>Is Slipstream free?</h3><p>Yes. Slipstream is free and open source under the MIT license. You pay only for the AI model you choose, or nothing if you run a model on your own Mac with Ollama or LM Studio.</p></div><div class="qa"><h3>Does my voice leave my Mac?</h3><p>No. Speech is turned into text on the Mac with Apple&#x27;s on-device speech recognition. The sound is never sent anywhere.</p></div><div class="qa"><h3>Which AI models does it work with?</h3><p>Claude, OpenAI, Gemini, Groq, OpenRouter, DeepSeek, Ollama or LM Studio on your own Mac, any compatible server, or your ChatGPT plan through Codex.</p></div><div class="qa"><h3>Do I need an API key?</h3><p>Not with Ollama or LM Studio running a model on your Mac, or with your ChatGPT plan through Codex. For the best speed, a Claude key with Haiku is the quickest and one of the cheapest.</p></div><div class="qa"><h3>Will it take over my mouse?</h3><p>While it works, yes. Move the mouse, press a key, scroll, press Escape or say &quot;stop&quot;, and it stops at once.</p></div><div class="qa"><h3>Is it safe?</h3><p>It asks before it presses things like Send, Delete, Buy or Publish, before quitting an app and before running commands, and it never types into password fields. These rules run on the Mac. They match English words on labelled controls, so watch it work.</p></div><div class="qa"><h3>Which Macs does it run on?</h3><p>Apple silicon Macs with macOS 26 or later. Intel Macs are not supported.</p></div><div class="qa"><h3>Is it an OpenAI Skydive alternative?</h3><p>It does a similar job: you ask in plain words and it uses your Mac for you. Unlike Skydive it is open source, works with many AI providers including local models, and does not need a ChatGPT Pro plan.</p></div></div>
+</div></section>
+
+<section class="chapter dark" id="install" aria-labelledby="ins"><div class="frame split top">
+<div><h2 id="ins">Install it in one line.</h2></div>
+<div>
+<p class="lead">Needs an Apple silicon Mac with macOS 26 or later. The script checks the download against the release checksum, then puts Slipstream in Applications.</p>
+<div class="cmd"><pre><code id="cmdtext">curl -fsSL https://raw.githubusercontent.com/SumitTeli/slipstream/main/scripts/install.sh | bash</code></pre><button type="button" id="copy">Copy</button></div>
+<p>Or download the zip from <a href="https://github.com/SumitTeli/slipstream/releases">GitHub Releases</a>. Slipstream is not signed with a paid Apple Developer ID, so the first time macOS blocks it: open System Settings, Privacy &amp; Security, and click Open Anyway. You only do this once.</p>
+</div>
+</div></section>
+
+<script>
+(() => {
+  const RUNS = [["find flights from Los Angeles to Tokyo next Friday", "fast", ["Open www.google.com"], "Flights Los Angeles to Tokyo, results loading", [["Los Angeles \u2192 Tokyo", "Fri, Dec 25"], ["Round trip", "Tue, Dec 29"], ["Cheapest", "$1,616"]], "Google Flights"], ["show only nonstop flights", "fast", ["Press element 29", "Press element 11", "Checking"], "Showing nonstop flights only", [["United \u00b7 ANA, nonstop", "$2,253"], ["ANA \u00b7 United, nonstop", "$2,253"], ["Singapore Airlines, nonstop", "$2,501"]], "Google Flights"], ["next tab", "instant", ["Press ctrl+Tab"], "Done", null, null], ["open excalidraw and draw a simple diagram of how a website works", "fast", ["Open excalidraw.com", "Paste", "Press shift+1", "Checking"], "Done: Browser, Server and Database, with four labelled arrows.", [["Browser", "Sends request"], ["Server", "Queries data"], ["Database", "Returns data"]], "Excalidraw"]];
+  const ROUTE = {"instant": "Runs at once on your Mac, no AI call", "fast": "Fast lane: text only, about 0.4 s to start"};
+  const $ = id => document.getElementById(id);
+  const pill = $('pill'), ask = $('ask'), route = $('route'), trace = $('trace'), win = $('win');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let timer = [], userTyped = false;
+  const later = (f, ms) => timer.push(setTimeout(f, still ? 0 : ms));
+  const clear = () => { timer.forEach(clearTimeout); timer = []; };
+  function show(steps, done, lane, w) {
+    route.textContent = ROUTE[lane] || lane;
+    trace.innerHTML = '';
+    win.classList.add('hidden');
+    steps.concat([done]).forEach((s, i) => {
+      const d = document.createElement('div'); d.textContent = s;
+      if (i === steps.length) d.className = 'done';
+      trace.appendChild(d);
+      later(() => d.classList.add('on'), 450 + i * 520);
+    });
+    if (w) later(() => {
+      $('wint').textContent = w[1];
+      $('winb').innerHTML = w[0].map(([a, b]) => `<div class="row1"><b>${a}</b><span>${b}</span></div>`).join('');
+      win.classList.remove('hidden');
+    }, 450 + steps.length * 520);
+  }
+  function typeOut(text, then) {
+    pill.classList.add('listening'); ask.value = '';
+    if (still) { ask.value = text; pill.classList.remove('listening'); return then(); }
+    [...text].forEach((c, i) => later(() => { ask.value += c; }, 40 * i));
+    later(() => { pill.classList.remove('listening'); then(); }, 40 * text.length + 250);
+  }
+  let k = 0;
+  function loop() {
+    if (userTyped) return;
+    const [q, lane, steps, done, rows, title] = RUNS[k++ % RUNS.length];
+    typeOut(q, () => { show(steps, done, lane, rows ? [rows, title] : null); later(loop, 4200); });
+  }
+  // The same everyday grammar the app runs without a model (a short subset of Instant.swift).
+  const INSTANT = [
+    [/^scroll (up|down)( a (little|lot|bit))?$/, m => `Scroll ${m[1]}`], [/^page (up|down)$/, m => `Scroll ${m[1]} a page`],
+    [/^(go to |switch to )?(the )?(next|previous|last) tab$/, m => m[3] === 'next' ? 'Press ctrl+Tab' : 'Press ctrl+shift+Tab'],
+    [/^close (this |the )?tab$/, () => 'Press cmd+w'], [/^zoom (in|out)$/, m => m[1] === 'in' ? 'Press cmd+=' : 'Press cmd+-'],
+    [/^undo( that| it| this)?$/, () => 'Press cmd+z'], [/^copy$/, () => 'Press cmd+c'], [/^paste$/, () => 'Press cmd+v'],
+    [/^select (all|everything)$/, () => 'Press cmd+a'], [/^(reload|refresh)( (the|this) (page|tab)| page| tab)?$/, () => 'Press cmd+r'],
+    [/^(go )?back$/, () => 'Press cmd+['], [/^go forward$/, () => 'Press cmd+]'], [/^find( on (this|the) page)?$/, () => 'Press cmd+f'],
+    [/^(open |create )?(a )?new tab$/, () => 'Press cmd+t'], [/^mute( the)?( sound| volume)?$/, () => 'Set volume to 0'],
+    [/^(set |turn )?(the )?(volume|sound) (to )?(\d{1,3})( ?%| percent)?$/, m => `Set volume to ${m[5]}`],
+    [/^(close|quit) ([a-z0-9 ]{2,30})$/, m => /\b(this|that|it|all|window|windows|tabs?|everything)\b/.test(m[2]) ? null : `Quit ${m[2]}`],
+    [/^open ([a-z0-9.]{2,20}( [a-z0-9.]{2,20}){0,2})$/, m => /\b(and|then|to|in|on|the|my|a|new|file|folder|with)\b/.test(m[1]) ? null : `Open ${m[1]}`],
+  ];
+  function classify(raw) {
+    const s = raw.toLowerCase().replace(/\s+/g, ' ').replace(/^please |,? please$/g, '').replace(/[.!?, ]+$/, '').trim();
+    for (const [re, f] of INSTANT) { const m = s.match(re); if (m) { const a = f(m); if (a) return ['instant', [a]]; } }
+    if (/\b(draw|play|game|video|canvas|watch|keep score|whenever|paint|sketch)\b/.test(s))
+      return ['Full agent: a game, canvas or video needs a picture of the screen', ['Looks at the screen', 'Acts, then looks again']];
+    return ['fast', ['Reads the controls and text on screen', 'Plans the clicks and typing', 'Checks it worked']];
+  }
+  ask.addEventListener('focus', () => { userTyped = true; clear(); pill.classList.remove('listening'); });
+  ask.addEventListener('input', () => pill.classList.toggle('listening', ask.value.length > 0));
+  pill.addEventListener('submit', e => {
+    e.preventDefault(); clear(); pill.classList.remove('listening');
+    const t = ask.value.trim(); if (!t) return;
+    const [lane, steps] = classify(t);
+    show(steps, lane === 'instant' ? 'Done, with no AI call' : 'This is how it would run it', lane, null);
+  });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !userTyped && !timer.length) loop(); }));
+  io.observe($('screen'));
+  // Provider names light up one at a time.
+  const names = [...document.querySelectorAll('#names span')]; let n = 0;
+  if (!still && names.length) setInterval(() => { names.forEach(x => x.classList.remove('lit')); names[n++ % names.length].classList.add('lit'); }, 1400);
+  else names.forEach(x => x.classList.add('lit'));
+  $('copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText($('cmdtext').textContent); $('copy').textContent = 'Copied'; } catch { $('copy').textContent = 'Select it'; } setTimeout(() => $('copy').textContent = 'Copy', 1800); });
+})();
+</script>
+
+</main>
+<footer><div class="frame">
+<div class="cols">
+<p>Slipstream is free and open source under the MIT license.<br>Not affiliated with OpenAI, Anthropic, Google or Apple.</p>
+<nav aria-label="Site"><a href="./">Home</a><a href="./voice-control-mac/">Voice control for Mac</a><a href="./openai-skydive-alternative/">OpenAI Skydive alternative</a><a href="./blog/">Blog</a></nav>
+<nav aria-label="Project"><a href="https://github.com/SumitTeli/slipstream">GitHub</a><a href="https://github.com/SumitTeli/slipstream/releases">Download</a><a href="https://github.com/SumitTeli/slipstream/blob/main/CONTRIBUTING.md">Contribute</a></nav>
+</div>
+<div class="giant" aria-hidden="true">Slipstream</div>
+</div></footer>
+</body></html>
