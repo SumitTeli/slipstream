@@ -182,6 +182,21 @@ p{margin:0 0 1em;max-width:62ch}
 .term .ps{color:var(--mint)}.term .out{color:#8FA6A3}.term .ok{color:#fff}
 .term .cur{display:inline-block;width:9px;height:17px;background:var(--mint);vertical-align:-3px;animation:caret 1s steps(1) infinite}
 
+
+/* mini pills */
+.mini{display:inline-flex;align-items:center;gap:12px;background:#020708;color:#fff;border-radius:999px;padding:12px 20px 12px 16px;font-size:clamp(1rem,.9rem + .4vw,1.2rem);font-weight:500;letter-spacing:-.01em;line-height:1;box-shadow:0 12px 30px rgba(13,26,30,.18)}
+.mb{display:flex;gap:3px;align-items:center;height:16px}
+.mb i{width:3px;height:16px;border-radius:2px;background:var(--mint);transform:scaleY(.35);animation:wv 1.2s cubic-bezier(.45,0,.55,1) infinite}
+.mb i:nth-child(2){animation-delay:-.4s}.mb i:nth-child(3){animation-delay:-.8s}.mb i:nth-child(4){animation-delay:-.2s}
+.lane{align-items:center}
+
+/* article band */
+.band{position:relative;overflow:hidden;color:#EAF2F1;padding:clamp(48px,7vw,96px) 0 clamp(48px,6vw,80px);
+  background:radial-gradient(80% 120% at 85% 120%,rgba(63,224,176,.22),transparent 60%),var(--night)}
+.band .crumbs,.band .crumbs a{color:#8FA6A3}
+.band h1{font-size:clamp(2.4rem,1.3rem + 3.6vw,4.4rem);letter-spacing:-.045em;line-height:1;margin:18px 0 14px;max-width:18ch;color:#fff}
+.band .meta{color:#8FA6A3;margin:0}
+.band + .frame article{padding-top:clamp(40px,5vw,64px)}
 /* compare */
 .tablewrap{overflow-x:auto;margin-top:48px;border-radius:20px;background:var(--paper);box-shadow:0 0 0 1px rgba(13,26,30,.08)}
 table{width:100%;border-collapse:collapse;font-size:15.5px;min-width:780px}
@@ -454,9 +469,9 @@ home = f'''
 <section class="chapter fog" aria-labelledby="speed"><div class="frame split top">
 <div><h2 id="speed">Most of what you ask needs no AI at all.</h2></div>
 <div class="scale">
-<div class="lane"><div class="say">“Next tab.”</div><div><div class="t">Instant, on your Mac</div><p>Everyday requests like scroll, close, next tab, zoom or go to a site run straight away with no AI call.</p><div class="track"><i style="width:3%"></i></div></div></div>
-<div class="lane"><div class="say">“Find flights to Tokyo.”</div><div><div class="t">Fast lane, about 0.4 s</div><p>A small text-only call reads the names of buttons and fields instead of a picture, and starts during your last words.</p><div class="track"><i style="width:22%"></i></div></div></div>
-<div class="lane"><div class="say">“Play Skribbl.”</div><div><div class="t">Full agent, with a screenshot</div><p>Only when the words on screen are not enough, like a game, a canvas or a video, does it add a picture of the screen.</p><div class="track"><i style="width:68%"></i></div></div></div>
+<div class="lane"><div class="say"><span class="mini"><span class="mb"><i></i><i></i><i></i><i></i></span>next tab</span></div><div><div class="t">Instant, on your Mac</div><p>Everyday requests like scroll, close, next tab, zoom or go to a site run straight away with no AI call.</p><div class="track"><i style="width:3%"></i></div></div></div>
+<div class="lane"><div class="say"><span class="mini"><span class="mb"><i></i><i></i><i></i><i></i></span>find flights to Tokyo</span></div><div><div class="t">Fast lane, about 0.4 s</div><p>A small text-only call reads the names of buttons and fields instead of a picture, and starts during your last words.</p><div class="track"><i style="width:22%"></i></div></div></div>
+<div class="lane"><div class="say"><span class="mini"><span class="mb"><i></i><i></i><i></i><i></i></span>play skribbl</span></div><div><div class="t">Full agent, with a screenshot</div><p>Only when the words on screen are not enough, like a game, a canvas or a video, does it add a picture of the screen.</p><div class="track"><i style="width:68%"></i></div></div></div>
 </div>
 </div></section>
 
@@ -611,8 +626,11 @@ urls = [page('', 'Slipstream: talk to your Mac, it does the work (free, open sou
              'Slipstream is a free, open-source Mac app you control with your voice. It clicks, types, opens apps and finds files using Claude, OpenAI, Gemini or a local model. Your voice never leaves your Mac.',
              home, [APP, faq_schema(FAQ)])]
 
+def band(crumbs, h1, meta):
+    return f'<section class="band"><div class="frame"><div class="crumbs">{crumbs}</div><h1>{html.escape(h1)}</h1><p class="meta">{meta}</p></div></section>'
+
 def art(path, crumb, h1, meta, body, root):
-    return f'<div class="frame"><article><div class="crumbs"><a href="{root}">Home</a> › {crumb}</div><h1>{html.escape(h1)}</h1><p class="meta">{meta}</p>{body}{endcta(root)}</article></div>'
+    return band(f'<a href="{root}">Home</a> › {crumb}', h1, meta) + f'<div class="frame"><article>{body}{endcta(root)}</article></div>'
 
 def table(root):
     return '<div class="tablewrap">' + COMPARE.split('<p class="cap">')[0] + '</div><p class="cap">As each project describes itself, December 2026. “—” means we could not check it. Respect to everyone building in this space: <a href="https://github.com/lymvista/DeskDive">DeskDive</a> and <a href="https://github.com/walidboulanouar/freefall">Freefall</a> are open source projects made with a lot of care. If one fits you better, use it.</p>'
@@ -660,14 +678,14 @@ urls.append(page('voice-control-mac', 'AI voice control for Mac: say it, and you
 cards = ''.join(f'<a href="{slug}/"><h3>{html.escape(t)}</h3><p>{html.escape(d)}</p></a>' for slug, t, d, _ in POSTS)
 urls.append(page('blog', 'Slipstream blog: AI voice control and computer use on Mac',
     'Notes on voice control, AI computer use, privacy and speed on the Mac, from the people who make Slipstream.',
-    f'<div class="frame"><article><div class="crumbs"><a href="../">Home</a> › Blog</div><h1>Notes on talking to your Mac</h1><p class="meta">Voice control, AI computer use, privacy and speed.</p><div class="posts">{cards}</div></article></div>',
+    band('<a href="../">Home</a> › Blog', 'Notes on talking to your Mac', 'Voice control, AI computer use, privacy and speed.') + f'<div class="frame"><article><div class="posts">{cards}</div></article></div>',
     [crumbs(('Home', BASE + '/'), ('Blog', BASE + '/blog/'))]))
 for slug, t, d, body in POSTS:
     body = body.replace('<img src="../../assets/how-it-works.png"', '<img src="../../assets/how-it-works.png"').replace(COMPARE, table('../../'))
     a = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": t, "description": d, "datePublished": DATE, "dateModified": DATE,
          "author": {"@type": "Organization", "name": "Slipstream contributors"}, "image": BASE + '/assets/og.jpg', "mainEntityOfPage": f'{BASE}/blog/{slug}/'}
     urls.append(page(f'blog/{slug}', f'{t} | Slipstream', d,
-        f'<div class="frame"><article><div class="crumbs"><a href="../../">Home</a> › <a href="../">Blog</a></div><h1>{html.escape(t)}</h1><p class="meta">December 20, 2026</p>{body}{endcta("../../")}</article></div>',
+        band('<a href="../../">Home</a> › <a href="../">Blog</a>', t, 'December 20, 2026') + f'<div class="frame"><article>{body}{endcta("../../")}</article></div>',
         [a, crumbs(('Home', BASE + '/'), ('Blog', BASE + '/blog/'), (t, f'{BASE}/blog/{slug}/'))], 'article'))
 
 open(os.path.join(OUT, 'assets', 'site.css'), 'w').write(CSS)

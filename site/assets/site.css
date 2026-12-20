@@ -171,6 +171,21 @@ p{margin:0 0 1em;max-width:62ch}
 .term .ps{color:var(--mint)}.term .out{color:#8FA6A3}.term .ok{color:#fff}
 .term .cur{display:inline-block;width:9px;height:17px;background:var(--mint);vertical-align:-3px;animation:caret 1s steps(1) infinite}
 
+
+/* mini pills */
+.mini{display:inline-flex;align-items:center;gap:12px;background:#020708;color:#fff;border-radius:999px;padding:12px 20px 12px 16px;font-size:clamp(1rem,.9rem + .4vw,1.2rem);font-weight:500;letter-spacing:-.01em;line-height:1;box-shadow:0 12px 30px rgba(13,26,30,.18)}
+.mb{display:flex;gap:3px;align-items:center;height:16px}
+.mb i{width:3px;height:16px;border-radius:2px;background:var(--mint);transform:scaleY(.35);animation:wv 1.2s cubic-bezier(.45,0,.55,1) infinite}
+.mb i:nth-child(2){animation-delay:-.4s}.mb i:nth-child(3){animation-delay:-.8s}.mb i:nth-child(4){animation-delay:-.2s}
+.lane{align-items:center}
+
+/* article band */
+.band{position:relative;overflow:hidden;color:#EAF2F1;padding:clamp(48px,7vw,96px) 0 clamp(48px,6vw,80px);
+  background:radial-gradient(80% 120% at 85% 120%,rgba(63,224,176,.22),transparent 60%),var(--night)}
+.band .crumbs,.band .crumbs a{color:#8FA6A3}
+.band h1{font-size:clamp(2.4rem,1.3rem + 3.6vw,4.4rem);letter-spacing:-.045em;line-height:1;margin:18px 0 14px;max-width:18ch;color:#fff}
+.band .meta{color:#8FA6A3;margin:0}
+.band + .frame article{padding-top:clamp(40px,5vw,64px)}
 /* compare */
 .tablewrap{overflow-x:auto;margin-top:48px;border-radius:20px;background:var(--paper);box-shadow:0 0 0 1px rgba(13,26,30,.08)}
 table{width:100%;border-collapse:collapse;font-size:15.5px;min-width:780px}
