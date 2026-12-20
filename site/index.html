@@ -103,7 +103,7 @@
     ruler.textContent = text;
     const cs = getComputedStyle(pill), bars = pill.querySelector('.bars').getBoundingClientRect().width;
     const w = Math.ceil(ruler.getBoundingClientRect().width + bars + parseFloat(cs.columnGap || 16) + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + 6);
-    pill.style.width = Math.min(w, innerWidth - 32) + 'px';
+    pill.style.width = innerWidth <= 640 ? '' : Math.min(w, innerWidth - 32) + 'px';
     const end = performance.now() + 520;
     (function follow(t) { fit(); if (t < end) requestAnimationFrame(follow); })(performance.now());
   }
