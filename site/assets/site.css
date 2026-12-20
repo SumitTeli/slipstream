@@ -49,9 +49,10 @@ p{margin:0 0 1em;max-width:62ch}
 .stage text{font-family:var(--sans);font-weight:500;text-rendering:geometricPrecision}
 .stage .words{fill:#EAF2F1}
 .stage .acts{fill:var(--mint);font-family:var(--mono);letter-spacing:-.01em}
-.h-pill{position:absolute;left:50%;top:170px;transform:translate(-50%,-50%);display:flex;align-items:center;gap:16px;height:60px;min-width:520px;padding:0 28px 0 24px;background:#020708;border-radius:999px;white-space:nowrap;
+.h-pill{position:absolute;left:50%;top:170px;transform:translate(-50%,-50%);display:flex;align-items:center;gap:16px;height:60px;transition:width .45s cubic-bezier(.2,.8,.2,1);padding:0 28px 0 24px;background:#020708;border-radius:999px;white-space:nowrap;
   box-shadow:0 0 0 1px rgba(63,224,176,.22),0 20px 60px rgba(0,0,0,.55),0 0 90px rgba(63,224,176,.16)}
-.h-pill span{font-weight:500;font-size:18px;letter-spacing:-.01em;color:#fff;transition:color .3s var(--ease)}
+.h-pill span{font-weight:500;font-size:18px;letter-spacing:-.01em;color:#fff;transition:color .3s var(--ease);flex:1;min-width:0}
+.h-measure{position:absolute;visibility:hidden;white-space:nowrap;font:500 18px var(--sans);letter-spacing:-.01em}
 .h-pill span.reply{color:var(--mint)}
 .h-pill span.typing::after{content:"";display:inline-block;width:2px;height:1.05em;margin-left:2px;vertical-align:-3px;background:var(--mint);animation:caret 1s steps(1) infinite}
 @keyframes caret{50%{opacity:0}}
@@ -211,7 +212,7 @@ article .tablewrap table{min-width:640px}
   .hero h1 span{white-space:normal}
   .stage{height:300px}
   .stage svg{transform:scale(.5);transform-origin:720px 210px}
-  .h-pill{height:50px;padding:0 18px 0 16px;gap:12px;min-width:0;max-width:calc(100vw - 32px)}.h-pill span{overflow:hidden;text-overflow:ellipsis}.h-pill span{font-size:14.5px}
+  .h-pill{height:50px;padding:0 18px 0 16px;gap:12px;max-width:calc(100vw - 32px)}.h-measure{font-size:14.5px}.h-pill span{overflow:hidden;text-overflow:ellipsis}.h-pill span{font-size:14.5px}
   .h-orb{display:none}
   .cmd{flex-direction:column}.cmd button{height:48px}
 }

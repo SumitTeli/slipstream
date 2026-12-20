@@ -60,9 +60,10 @@ p{margin:0 0 1em;max-width:62ch}
 .stage text{font-family:var(--sans);font-weight:500;text-rendering:geometricPrecision}
 .stage .words{fill:#EAF2F1}
 .stage .acts{fill:var(--mint);font-family:var(--mono);letter-spacing:-.01em}
-.h-pill{position:absolute;left:50%;top:170px;transform:translate(-50%,-50%);display:flex;align-items:center;gap:16px;height:60px;min-width:520px;padding:0 28px 0 24px;background:#020708;border-radius:999px;white-space:nowrap;
+.h-pill{position:absolute;left:50%;top:170px;transform:translate(-50%,-50%);display:flex;align-items:center;gap:16px;height:60px;transition:width .45s cubic-bezier(.2,.8,.2,1);padding:0 28px 0 24px;background:#020708;border-radius:999px;white-space:nowrap;
   box-shadow:0 0 0 1px rgba(63,224,176,.22),0 20px 60px rgba(0,0,0,.55),0 0 90px rgba(63,224,176,.16)}
-.h-pill span{font-weight:500;font-size:18px;letter-spacing:-.01em;color:#fff;transition:color .3s var(--ease)}
+.h-pill span{font-weight:500;font-size:18px;letter-spacing:-.01em;color:#fff;transition:color .3s var(--ease);flex:1;min-width:0}
+.h-measure{position:absolute;visibility:hidden;white-space:nowrap;font:500 18px var(--sans);letter-spacing:-.01em}
 .h-pill span.reply{color:var(--mint)}
 .h-pill span.typing::after{content:"";display:inline-block;width:2px;height:1.05em;margin-left:2px;vertical-align:-3px;background:var(--mint);animation:caret 1s steps(1) infinite}
 @keyframes caret{50%{opacity:0}}
@@ -222,7 +223,7 @@ article .tablewrap table{min-width:640px}
   .hero h1 span{white-space:normal}
   .stage{height:300px}
   .stage svg{transform:scale(.5);transform-origin:720px 210px}
-  .h-pill{height:50px;padding:0 18px 0 16px;gap:12px;min-width:0;max-width:calc(100vw - 32px)}.h-pill span{overflow:hidden;text-overflow:ellipsis}.h-pill span{font-size:14.5px}
+  .h-pill{height:50px;padding:0 18px 0 16px;gap:12px;max-width:calc(100vw - 32px)}.h-measure{font-size:14.5px}.h-pill span{overflow:hidden;text-overflow:ellipsis}.h-pill span{font-size:14.5px}
   .h-orb{display:none}
   .cmd{flex-direction:column}.cmd button{height:48px}
 }
@@ -381,18 +382,32 @@ home = f'''
     ['play skribbl', 'SlipStream guessed the word!'],
   ];
   const say = document.getElementById('hsay');
+  const ruler = document.createElement('span'); ruler.className = 'h-measure'; ruler.setAttribute('aria-hidden', 'true'); document.body.appendChild(ruler);
+  // Size the pill to its words, ease to that size, and keep the streams attached to it every frame while it moves.
+  function sizeTo(text) {{
+    ruler.textContent = text;
+    const cs = getComputedStyle(pill), bars = pill.querySelector('.bars').getBoundingClientRect().width;
+    const w = Math.ceil(ruler.getBoundingClientRect().width + bars + parseFloat(cs.columnGap || 16) + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + 6);
+    pill.style.width = Math.min(w, innerWidth - 32) + 'px';
+    const end = performance.now() + 520;
+    (function follow(t) {{ fit(); if (t < end) requestAnimationFrame(follow); }})(performance.now());
+  }}
   let n = 0;
   function speak() {{
     const [q, a] = SAY[n++ % SAY.length]; let i = 0;
-    say.classList.remove('reply'); say.classList.add('typing'); pill.classList.remove('quiet'); say.textContent = '';
-    const t = setInterval(() => {{
-      say.textContent = q.slice(0, ++i); fit();
-      if (i >= q.length) {{ clearInterval(t); setTimeout(() => {{
-        say.classList.remove('typing'); say.classList.add('reply'); pill.classList.add('quiet'); say.textContent = a; fit();
-        setTimeout(speak, 1900); }}, 600); }}
-    }}, 45);
+    say.classList.remove('reply'); pill.classList.remove('quiet'); say.textContent = '';
+    sizeTo(q);
+    setTimeout(() => {{
+      say.classList.add('typing');
+      const t = setInterval(() => {{
+        say.textContent = q.slice(0, ++i);
+        if (i >= q.length) {{ clearInterval(t); setTimeout(() => {{
+          say.classList.remove('typing'); say.classList.add('reply'); pill.classList.add('quiet'); say.textContent = a; sizeTo(a);
+          setTimeout(speak, 2000); }}, 650); }}
+      }}, 45);
+    }}, 380);
   }}
-  document.fonts.ready.then(() => {{ fit(); flow(); if (!still) setTimeout(speak, 1800); }});
+  document.fonts.ready.then(() => {{ sizeTo(say.textContent); fit(); flow(); if (!still) setTimeout(speak, 1800); }});
   addEventListener('resize', fit);
 }})();
 </script>
