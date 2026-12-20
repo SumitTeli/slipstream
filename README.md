@@ -111,16 +111,21 @@ Labels, arrows, circles, notes, whole pictures. Labels on a moving thing follow 
 
 ## Slipstream compared
 
-| | Slipstream | OpenAI Skydive | Freefall |
-|---|---|---|---|
-| Open source | Yes, MIT | No | Yes, MIT |
-| Models | Claude, OpenAI, Gemini, Groq, OpenRouter, DeepSeek, Ollama, LM Studio, any compatible server, or your ChatGPT plan | OpenAI only | OpenAI, Anthropic, Gemini, OpenRouter, local |
-| Your voice | Turned into text on the Mac, never sent | — | Sent to a speech service unless a local speech model is picked |
-| Everyday commands with no AI call | Yes ("scroll down", "close Brave", "next tab") | — | Yes |
-| Platforms | macOS 26, Apple silicon | macOS | macOS; Windows and Linux in preview |
-| Price | Free, you pay your model usage | ChatGPT Pro | Free, you pay your model usage |
+<p align="center"><img src="docs/images/compared.png" width="900" alt="Slipstream, OpenAI Skydive, DeskDive and Freefall compared on open source, AI models, voice, instant commands, coding agents, platforms and price."></p>
+
+| | Slipstream | OpenAI Skydive | DeskDive | Freefall |
+|---|---|---|---|---|
+| Open source | Yes, MIT | No | Yes, MIT or Apache-2.0 | Yes, MIT |
+| Models | Claude, OpenAI, Gemini, Groq, OpenRouter, DeepSeek, Ollama, LM Studio, any compatible server, or your ChatGPT plan | OpenAI only | Any: DeepSeek, Gemini, Ollama, Anthropic, any OpenAI-compatible server | OpenAI, Anthropic, Gemini, OpenRouter, local |
+| Your voice | Turned into text on the Mac, never sent | — | Realtime voice APIs, or Whisper you run yourself | Sent to a speech service unless a local speech model is picked |
+| Everyday commands with no AI call | Yes ("scroll down", "close Brave", "next tab") | — | Yes | Yes |
+| Works with coding agents (MCP) | Not yet | — | Yes: Claude Code, Codex, OpenCode, Cursor | — |
+| Platforms | macOS 26, Apple silicon | macOS | macOS, Windows, Linux | macOS; Windows and Linux in preview |
+| Price | Free, you pay your model usage | ChatGPT Pro | Free, you pay your model usage | Free, you pay your model usage |
 
 As each project describes itself, December 2026. "—" means we could not check it.
+
+**Respect to everyone building in this space.** [DeskDive](https://github.com/lymvista/DeskDive) and [Freefall](https://github.com/walidboulanouar/freefall) are open source projects made with a lot of care, and Slipstream learned from both: its instant-command grammar and safety checks follow Freefall, and its unchanged-screen check follows DeskDive. If one of them fits you better, use it. More open tools means more people get to use their computer this way.
 
 ---
 
@@ -168,18 +173,7 @@ An AI coding agent (Claude Code, Codex, Cursor) can install Slipstream for you w
 
 ## How it works
 
-```mermaid
-flowchart LR
-    A["🎙️ You talk"] --> B["Speech to text<br/>on the Mac"]
-    B --> C{"Everyday<br/>command?"}
-    C -- yes --> D["Runs at once<br/>no AI call"]
-    C -- no --> E["Fast lane<br/>text-only, ~0.4 s"]
-    E -- needs eyes --> F["Full agent<br/>with screenshot"]
-    E --> G["🛡️ Safety rules<br/>on the Mac"]
-    F --> G
-    G --> H["Clicks and types"]
-    H --> I["Checks it worked,<br/>tries again if not"]
-```
+<p align="center"><img src="docs/images/how-it-works.png" width="900" alt="How Slipstream works: you talk, speech becomes text on your Mac, then an everyday command runs at once, a fast text-only lane handles most requests, and a full agent with a screenshot handles the rest; local safety rules check each step; Slipstream clicks, types and checks it worked."></p>
 
 Slipstream is a fast bridge: the AI does the thinking, and Slipstream gives it everything on screen as quickly as possible, then does exactly what it says (after the safety rules).
 
