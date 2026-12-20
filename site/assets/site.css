@@ -242,7 +242,7 @@ footer .cols nav{display:flex;flex-direction:column;gap:10px;font-size:15px}
 footer .about .mark{color:#fff;margin-bottom:14px}
 footer .about p{font-size:15px;color:#9FB3B0;max-width:34ch}
 footer .legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13.5px;color:#6F8784;padding-bottom:8px}
-footer .giant{font-weight:700;letter-spacing:-.06em;font-size:clamp(5rem,21.5vw,19.5rem);line-height:.78;color:var(--mint);white-space:nowrap;transform:translateY(17%);margin-top:clamp(24px,3vw,48px);text-align:center}
+footer .giant{font-weight:700;letter-spacing:-.055em;font-size:20vw;line-height:1.12;color:var(--mint);white-space:nowrap;margin:clamp(32px,4vw,56px) 0 0;padding-bottom:clamp(20px,3vw,44px);text-align:left;display:block;width:max-content}
 
 /* articles */
 .page main{background:var(--paper)}
@@ -305,6 +305,5 @@ article .tablewrap{margin-left:0;margin-right:0}
   .steps3 li{padding-left:56px}
   .term pre{font-size:12.5px;padding:16px}
   .cmd{flex-direction:column}.cmd button{height:48px}
-  footer .giant{font-size:24vw}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}

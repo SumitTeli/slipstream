@@ -314,4 +314,11 @@
 <div class="legal"><span>Not affiliated with OpenAI, Anthropic, Google or Apple.</span><span>Made in the open, 2026.</span></div>
 <div class="giant" aria-hidden="true">Slipstream</div>
 </div></footer>
+<script>
+// The wordmark fills the content width exactly, at any window size.
+(() => { const g = document.querySelector('footer .giant'); if (!g) return;
+  const fit = () => { const f = g.parentElement, cs = getComputedStyle(f), w = f.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    g.style.fontSize = '100px'; g.style.fontSize = (100 * w / g.getBoundingClientRect().width).toFixed(2) + 'px'; };
+  document.fonts.ready.then(fit); addEventListener('resize', fit); })();
+</script>
 </body></html>
