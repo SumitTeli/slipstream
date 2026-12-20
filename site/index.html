@@ -148,13 +148,13 @@
 <div class="runs">
 <div class="run"><div class="say-block"><div class="q">“Find flights to Tokyo next Friday.” Then “Only nonstop.”</div>
 <div class="trace">Open www.google.com<br>Press element 29<br>Press element 11<br>Checking<br><span class="done">Showing nonstop flights only</span></div></div>
-<video autoplay muted loop playsinline preload="none" poster="assets/flights.jpg" width="960" height="540" aria-label="Slipstream opening Google Flights from Los Angeles to Tokyo and filtering to nonstop flights"><source src="assets/flights.mp4" type="video/mp4"></video></div>
+<div class="win"><div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>Google Flights</span></div><video autoplay muted loop playsinline preload="none" poster="assets/flights.jpg" width="1280" height="752" aria-label="Slipstream opening Google Flights from Los Angeles to Tokyo and filtering to nonstop flights"><source src="assets/flights.mp4" type="video/mp4"></video></div></div>
 <div class="run"><div class="say-block"><div class="q">“Draw how a website works.” Then “Give each box a different color.”</div>
 <div class="trace">Open excalidraw.com<br>Paste<br>Press shift+1<br>Checking<br><span class="done">Done: Browser, Server and Database, with four labelled arrows.</span></div></div>
-<video autoplay muted loop playsinline preload="none" poster="assets/diagram.jpg" width="960" height="540" aria-label="Slipstream drawing a browser, server and database diagram in Excalidraw"><source src="assets/diagram.mp4" type="video/mp4"></video></div>
+<div class="win"><div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>Excalidraw</span></div><video autoplay muted loop playsinline preload="none" poster="assets/diagram.jpg" width="1280" height="752" aria-label="Slipstream drawing a browser, server and database diagram in Excalidraw"><source src="assets/diagram.mp4" type="video/mp4"></video></div></div>
 <div class="run"><div class="say-block"><div class="q">“Play Skribbl.” It takes its turn and the other players guess.</div>
 <p>Games, canvases and video need eyes, so this is the full agent at work. It keeps looking and acting until you say stop, and hands control straight back if you touch the mouse.</p></div>
-<video autoplay muted loop playsinline preload="none" poster="assets/skribbl.jpg" width="960" height="540" aria-label="Slipstream drawing its word in a live skribbl.io game, then guessing another player's word"><source src="assets/skribbl.mp4" type="video/mp4"></video></div>
+<div class="win"><div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>skribbl.io</span></div><video autoplay muted loop playsinline preload="none" poster="assets/skribbl.jpg" width="1280" height="720" aria-label="Slipstream drawing its word in a live skribbl.io game, then guessing another player's word"><source src="assets/skribbl.mp4" type="video/mp4"></video></div></div>
 </div>
 </div></section>
 
@@ -165,18 +165,16 @@
 </div></section>
 
 <section class="chapter dark" aria-labelledby="trust"><div class="frame">
-<h2 id="trust">Your voice stays here. Risky steps wait for you.</h2>
-<div class="facts" style="margin-top:44px">
-<div><h3>What leaves your Mac</h3><ul>
-<li>Your voice never does. Apple's on-device speech turns it into text while you talk.</li>
-<li>To the AI provider you pick, with your own key: what you said as text, the window in front with its controls and text, the titles of other windows and, for harder requests, a screenshot.</li>
-<li>No account, no analytics, no server of ours. History is off unless you turn it on.</li></ul></div>
-<div><h3>What it asks first</h3><ul>
-<li>Send, Delete, Buy, Publish, quitting apps and running commands always ask before they happen.</li>
-<li>It never types into password fields.</li>
-<li>Move the mouse, press a key or say “stop”, and it stops at once.</li>
-<li>These rules run on the Mac and match English words on labelled controls, so watch it work.</li></ul></div>
+<h2 id="trust">Private by default. Careful by design.</h2>
+<div class="truths">
+<div><h3>Your voice never leaves your Mac.</h3><p>Apple's on-device speech turns it into text while you talk.</p></div>
+<div><h3>No account. No analytics.</h3><p>No server of ours. History is off unless you turn it on, and then it stays on the Mac.</p></div>
+<div><h3>Your key stays in your Keychain.</h3><p>It only ever goes to the provider it belongs to.</p></div>
+<div><h3>Risky steps wait for you.</h3><p>Send, Delete, Buy, Publish, quitting apps and running commands always ask first.</p></div>
+<div><h3>Never types a password.</h3><p>Password fields are blacked out of every picture and never typed into.</p></div>
+<div><h3>Touch the mouse and it stops.</h3><p>Move the mouse, press a key or say “stop”, and control comes straight back to you.</p></div>
 </div>
+<p class="cap" style="color:#8FA6A3;max-width:90ch">What does go to the AI provider you pick, with your own key: what you said as text, the window in front with its controls and text, the titles of other windows and, for harder requests, a screenshot. You can turn page text off and list private apps and sites. The safety rules match English words on labelled controls, so watch it work.</p>
 </div></section>
 
 <section class="chapter" aria-labelledby="cmp"><div class="frame">
@@ -200,13 +198,25 @@
 <div style="margin-top:36px"><div class="qa"><h3>Is Slipstream free?</h3><p>Yes. Slipstream is free and open source under the MIT license. You pay only for the AI model you choose, or nothing if you run a model on your own Mac with Ollama or LM Studio.</p></div><div class="qa"><h3>Does my voice leave my Mac?</h3><p>No. Speech is turned into text on the Mac with Apple&#x27;s on-device speech recognition. The sound is never sent anywhere.</p></div><div class="qa"><h3>Which AI models does it work with?</h3><p>Claude, OpenAI, Gemini, Groq, OpenRouter, DeepSeek, Ollama or LM Studio on your own Mac, any compatible server, or your ChatGPT plan through Codex.</p></div><div class="qa"><h3>Do I need an API key?</h3><p>Not with Ollama or LM Studio running a model on your Mac, or with your ChatGPT plan through Codex. For the best speed, a Claude key with Haiku is the quickest and one of the cheapest.</p></div><div class="qa"><h3>Will it take over my mouse?</h3><p>While it works, yes. Move the mouse, press a key, scroll, press Escape or say &quot;stop&quot;, and it stops at once.</p></div><div class="qa"><h3>Is it safe?</h3><p>It asks before it presses things like Send, Delete, Buy or Publish, before quitting an app and before running commands, and it never types into password fields. These rules run on the Mac. They match English words on labelled controls, so watch it work.</p></div><div class="qa"><h3>Which Macs does it run on?</h3><p>Apple silicon Macs with macOS 26 or later. Intel Macs are not supported.</p></div><div class="qa"><h3>Is it an OpenAI Skydive alternative?</h3><p>It does a similar job: you ask in plain words and it uses your Mac for you. Unlike Skydive it is open source, works with many AI providers including local models, and does not need a ChatGPT Pro plan.</p></div></div>
 </div></section>
 
-<section class="chapter" id="install" aria-labelledby="ins"><div class="frame split top">
-<div><h2 id="ins">Install it.</h2></div>
-<div>
-<p class="lead">Needs an Apple silicon Mac with macOS 26 or later. The script checks the download against the release checksum, then puts Slipstream in Applications.</p>
-<div class="cmd"><pre><code id="cmdtext">curl -fsSL https://raw.githubusercontent.com/SumitTeli/slipstream/main/scripts/install.sh | bash</code></pre><button type="button" id="copy">Copy</button></div>
-<p>Or download the zip from <a href="https://github.com/SumitTeli/slipstream/releases">GitHub Releases</a>. Slipstream is not signed with a paid Apple Developer ID, so the first time macOS blocks it: open System Settings, Privacy &amp; Security, and click Open Anyway. You only do this once.</p>
+<section class="chapter" id="install" aria-labelledby="ins"><div class="frame">
+<div class="split top"><h2 id="ins">Install it.</h2>
+<p class="lead" style="margin-top:0">One line in Terminal. It checks the download against the release checksum, then puts Slipstream in Applications. Needs an Apple silicon Mac with macOS 26 or later.</p></div>
+<div class="installgrid">
+<ol class="steps3">
+<li><h3>Paste the line in Terminal</h3><p>Open Terminal, paste it, press Return.</p></li>
+<li><h3>Click Open Anyway, once</h3><p>Slipstream is not signed with a paid Apple Developer ID, so macOS asks the first time. Open System Settings › Privacy &amp; Security and click Open Anyway.</p></li>
+<li><h3>Allow what it asks for</h3><p>Microphone and Speech Recognition to hear you, Accessibility to click and type, Screen Recording to look when words are not enough.</p></li>
+</ol>
+<div class="term">
+<div class="termbar"><i></i><i></i><i></i><span>Terminal</span><button type="button" id="copy">Copy</button></div>
+<pre><code><span class="ps">~ %</span> <span id="cmdtext">curl -fsSL https://raw.githubusercontent.com/SumitTeli/slipstream/main/scripts/install.sh | bash</span>
+<span class="out">Looking up the newest release...</span>
+<span class="out">Downloading Slipstream-0.1.0.zip...</span>
+<span class="out ok">Installed. Opening Slipstream...</span>
+<span class="ps">~ %</span> <span class="cur"></span></code></pre>
 </div>
+</div>
+<p class="cap">Prefer a download? Get the zip from <a href="https://github.com/SumitTeli/slipstream/releases">GitHub Releases</a> and drag Slipstream to Applications. Or build it yourself from the source.</p>
 </div></section>
 
 <script>

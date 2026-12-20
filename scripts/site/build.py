@@ -151,6 +151,37 @@ p{margin:0 0 1em;max-width:62ch}
 .facts{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);margin-top:56px}
 .facts ul{padding-left:1.1em;margin:18px 0 0}.facts li{margin:0 0 .8em;color:var(--mist)}
 
+
+/* run windows */
+.win{border-radius:14px;overflow:hidden;background:#020708;box-shadow:0 0 0 1px rgba(13,26,30,.1),0 30px 70px rgba(13,26,30,.18)}
+.win video{border-radius:0!important;box-shadow:none!important;aspect-ratio:auto!important;height:auto}
+.win .chrome{height:32px}.win .chrome i{width:11px;height:11px}
+
+/* trust */
+.truths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:56px 0 40px;border-top:1px solid rgba(234,242,241,.12)}
+.truths > div{padding:34px 32px 34px 0;border-bottom:1px solid rgba(234,242,241,.12)}
+.truths > div:not(:nth-child(3n+1)){padding-left:32px;border-left:1px solid rgba(234,242,241,.12)}
+.truths h3{font-size:clamp(1.35rem,1.05rem + .9vw,1.9rem);letter-spacing:-.03em;line-height:1.15;margin-bottom:12px}
+.truths p{margin:0;font-size:16px}
+
+/* install */
+.installgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:center;margin:clamp(44px,5vw,72px) 0 28px}
+.steps3{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps3 li{counter-increment:s;position:relative;padding:0 0 30px 64px}
+.steps3 li::before{content:counter(s);position:absolute;left:0;top:-2px;width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--mint);font-weight:700;display:flex;align-items:center;justify-content:center}
+.steps3 li:not(:last-child)::after{content:"";position:absolute;left:19px;top:46px;bottom:6px;width:2px;background:rgba(13,26,30,.12)}
+.steps3 h3{font-size:1.25rem;margin:6px 0 6px}
+.steps3 p{margin:0;color:var(--slate);font-size:16px}
+.term{border-radius:16px;overflow:hidden;background:#05100F;box-shadow:0 0 0 1px rgba(13,26,30,.12),0 40px 90px rgba(13,26,30,.25)}
+.termbar{display:flex;align-items:center;gap:8px;height:42px;padding:0 10px 0 16px;background:#18211F}
+.termbar i{width:12px;height:12px;border-radius:50%;background:#FF5F57}.termbar i:nth-child(2){background:#FEBC2E}.termbar i:nth-child(3){background:#28C840}
+.termbar span{flex:1;text-align:center;font-size:13px;font-weight:500;color:#8FA6A3}
+.termbar button{border:0;border-radius:8px;background:var(--mint);color:var(--night);font:600 13px var(--sans);height:28px;padding:0 14px;cursor:pointer;transition:background .2s var(--ease)}
+.termbar button:hover{background:var(--mint-2)}
+.term pre{margin:0;padding:22px 24px 26px;color:#EAF2F1;font-size:14px;line-height:1.9;white-space:pre-wrap;word-break:break-all}
+.term .ps{color:var(--mint)}.term .out{color:#8FA6A3}.term .ok{color:#fff}
+.term .cur{display:inline-block;width:9px;height:17px;background:var(--mint);vertical-align:-3px;animation:caret 1s steps(1) infinite}
+
 /* compare */
 .tablewrap{overflow-x:auto;margin-top:48px;border-radius:20px;background:var(--paper);box-shadow:0 0 0 1px rgba(13,26,30,.08)}
 table{width:100%;border-collapse:collapse;font-size:15.5px;min-width:780px}
@@ -212,7 +243,8 @@ article .tablewrap table{min-width:640px}
 .posts a p{color:var(--slate);margin:0}
 
 @media (max-width:900px){
-  .split,.run,.run:nth-child(even),.facts,.qa,.lane,footer .close{grid-template-columns:1fr}
+  .split,.run,.run:nth-child(even),.facts,.qa,.lane,footer .close,.installgrid{grid-template-columns:1fr}
+  .truths{grid-template-columns:1fr}.truths > div{padding:28px 0!important;border-left:0!important}
   footer .cols{grid-template-columns:1fr 1fr}footer .about{grid-column:1/-1}
   .run:nth-child(even) .say-block{order:0}
   .window{display:none}
@@ -433,13 +465,13 @@ home = f'''
 <div class="runs">
 <div class="run"><div class="say-block"><div class="q">“Find flights to Tokyo next Friday.” Then “Only nonstop.”</div>
 <div class="trace">Open www.google.com<br>Press element 29<br>Press element 11<br>Checking<br><span class="done">Showing nonstop flights only</span></div></div>
-<video autoplay muted loop playsinline preload="none" poster="assets/flights.jpg" width="960" height="540" aria-label="Slipstream opening Google Flights from Los Angeles to Tokyo and filtering to nonstop flights"><source src="assets/flights.mp4" type="video/mp4"></video></div>
+<div class="win"><div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>Google Flights</span></div><video autoplay muted loop playsinline preload="none" poster="assets/flights.jpg" width="1280" height="752" aria-label="Slipstream opening Google Flights from Los Angeles to Tokyo and filtering to nonstop flights"><source src="assets/flights.mp4" type="video/mp4"></video></div></div>
 <div class="run"><div class="say-block"><div class="q">“Draw how a website works.” Then “Give each box a different color.”</div>
 <div class="trace">Open excalidraw.com<br>Paste<br>Press shift+1<br>Checking<br><span class="done">Done: Browser, Server and Database, with four labelled arrows.</span></div></div>
-<video autoplay muted loop playsinline preload="none" poster="assets/diagram.jpg" width="960" height="540" aria-label="Slipstream drawing a browser, server and database diagram in Excalidraw"><source src="assets/diagram.mp4" type="video/mp4"></video></div>
+<div class="win"><div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>Excalidraw</span></div><video autoplay muted loop playsinline preload="none" poster="assets/diagram.jpg" width="1280" height="752" aria-label="Slipstream drawing a browser, server and database diagram in Excalidraw"><source src="assets/diagram.mp4" type="video/mp4"></video></div></div>
 <div class="run"><div class="say-block"><div class="q">“Play Skribbl.” It takes its turn and the other players guess.</div>
 <p>Games, canvases and video need eyes, so this is the full agent at work. It keeps looking and acting until you say stop, and hands control straight back if you touch the mouse.</p></div>
-<video autoplay muted loop playsinline preload="none" poster="assets/skribbl.jpg" width="960" height="540" aria-label="Slipstream drawing its word in a live skribbl.io game, then guessing another player's word"><source src="assets/skribbl.mp4" type="video/mp4"></video></div>
+<div class="win"><div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>skribbl.io</span></div><video autoplay muted loop playsinline preload="none" poster="assets/skribbl.jpg" width="1280" height="720" aria-label="Slipstream drawing its word in a live skribbl.io game, then guessing another player's word"><source src="assets/skribbl.mp4" type="video/mp4"></video></div></div>
 </div>
 </div></section>
 
@@ -450,18 +482,16 @@ home = f'''
 </div></section>
 
 <section class="chapter dark" aria-labelledby="trust"><div class="frame">
-<h2 id="trust">Your voice stays here. Risky steps wait for you.</h2>
-<div class="facts" style="margin-top:44px">
-<div><h3>What leaves your Mac</h3><ul>
-<li>Your voice never does. Apple's on-device speech turns it into text while you talk.</li>
-<li>To the AI provider you pick, with your own key: what you said as text, the window in front with its controls and text, the titles of other windows and, for harder requests, a screenshot.</li>
-<li>No account, no analytics, no server of ours. History is off unless you turn it on.</li></ul></div>
-<div><h3>What it asks first</h3><ul>
-<li>Send, Delete, Buy, Publish, quitting apps and running commands always ask before they happen.</li>
-<li>It never types into password fields.</li>
-<li>Move the mouse, press a key or say “stop”, and it stops at once.</li>
-<li>These rules run on the Mac and match English words on labelled controls, so watch it work.</li></ul></div>
+<h2 id="trust">Private by default. Careful by design.</h2>
+<div class="truths">
+<div><h3>Your voice never leaves your Mac.</h3><p>Apple's on-device speech turns it into text while you talk.</p></div>
+<div><h3>No account. No analytics.</h3><p>No server of ours. History is off unless you turn it on, and then it stays on the Mac.</p></div>
+<div><h3>Your key stays in your Keychain.</h3><p>It only ever goes to the provider it belongs to.</p></div>
+<div><h3>Risky steps wait for you.</h3><p>Send, Delete, Buy, Publish, quitting apps and running commands always ask first.</p></div>
+<div><h3>Never types a password.</h3><p>Password fields are blacked out of every picture and never typed into.</p></div>
+<div><h3>Touch the mouse and it stops.</h3><p>Move the mouse, press a key or say “stop”, and control comes straight back to you.</p></div>
 </div>
+<p class="cap" style="color:#8FA6A3;max-width:90ch">What does go to the AI provider you pick, with your own key: what you said as text, the window in front with its controls and text, the titles of other windows and, for harder requests, a screenshot. You can turn page text off and list private apps and sites. The safety rules match English words on labelled controls, so watch it work.</p>
 </div></section>
 
 <section class="chapter" aria-labelledby="cmp"><div class="frame">
@@ -475,13 +505,25 @@ home = f'''
 <div style="margin-top:36px">{''.join(f'<div class="qa"><h3>{html.escape(q)}</h3><p>{html.escape(a)}</p></div>' for q, a in FAQ)}</div>
 </div></section>
 
-<section class="chapter" id="install" aria-labelledby="ins"><div class="frame split top">
-<div><h2 id="ins">Install it.</h2></div>
-<div>
-<p class="lead">Needs an Apple silicon Mac with macOS 26 or later. The script checks the download against the release checksum, then puts Slipstream in Applications.</p>
-<div class="cmd"><pre><code id="cmdtext">{INSTALL}</code></pre><button type="button" id="copy">Copy</button></div>
-<p>Or download the zip from <a href="{REPO}/releases">GitHub Releases</a>. Slipstream is not signed with a paid Apple Developer ID, so the first time macOS blocks it: open System Settings, Privacy &amp; Security, and click Open Anyway. You only do this once.</p>
+<section class="chapter" id="install" aria-labelledby="ins"><div class="frame">
+<div class="split top"><h2 id="ins">Install it.</h2>
+<p class="lead" style="margin-top:0">One line in Terminal. It checks the download against the release checksum, then puts Slipstream in Applications. Needs an Apple silicon Mac with macOS 26 or later.</p></div>
+<div class="installgrid">
+<ol class="steps3">
+<li><h3>Paste the line in Terminal</h3><p>Open Terminal, paste it, press Return.</p></li>
+<li><h3>Click Open Anyway, once</h3><p>Slipstream is not signed with a paid Apple Developer ID, so macOS asks the first time. Open System Settings › Privacy &amp; Security and click Open Anyway.</p></li>
+<li><h3>Allow what it asks for</h3><p>Microphone and Speech Recognition to hear you, Accessibility to click and type, Screen Recording to look when words are not enough.</p></li>
+</ol>
+<div class="term">
+<div class="termbar"><i></i><i></i><i></i><span>Terminal</span><button type="button" id="copy">Copy</button></div>
+<pre><code><span class="ps">~ %</span> <span id="cmdtext">{INSTALL}</span>
+<span class="out">Looking up the newest release...</span>
+<span class="out">Downloading Slipstream-0.1.0.zip...</span>
+<span class="out ok">Installed. Opening Slipstream...</span>
+<span class="ps">~ %</span> <span class="cur"></span></code></pre>
 </div>
+</div>
+<p class="cap">Prefer a download? Get the zip from <a href="{REPO}/releases">GitHub Releases</a> and drag Slipstream to Applications. Or build it yourself from the source.</p>
 </div></section>
 
 <script>
