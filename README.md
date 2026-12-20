@@ -123,7 +123,7 @@ Labels, arrows, circles, notes, whole pictures. Labels on a moving thing follow 
 
 As each project describes itself, December 2026. "—" means we could not check it.
 
-**Respect to everyone building in this space.** [DeskDive](https://github.com/lymvista/DeskDive) and [Freefall](https://github.com/walidboulanouar/freefall) are open source projects made with a lot of care, and Slipstream learned from both: its instant-command grammar and safety checks follow Freefall, and its unchanged-screen check follows DeskDive. If one of them fits you better, use it. More open tools means more people get to use their computer this way.
+**Respect to everyone building in this space.** [DeskDive](https://github.com/lymvista/DeskDive) and [Freefall](https://github.com/walidboulanouar/freefall) are open source projects made with a lot of care. If one of them fits you better, use it. More open tools means more people get to use their computer this way.
 
 ---
 
