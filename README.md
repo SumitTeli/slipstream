@@ -111,8 +111,6 @@ Labels, arrows, circles, notes, whole pictures. Labels on a moving thing follow 
 
 ## Slipstream compared
 
-<p align="center"><img src="docs/images/compared.png" width="900" alt="Slipstream, OpenAI Skydive, DeskDive and Freefall compared on open source, AI models, voice, instant commands, coding agents, platforms and price."></p>
-
 | | Slipstream | OpenAI Skydive | DeskDive | Freefall |
 |---|---|---|---|---|
 | Open source | Yes, MIT | No | Yes, MIT or Apache-2.0 | Yes, MIT |
