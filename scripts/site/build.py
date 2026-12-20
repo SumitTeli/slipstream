@@ -193,11 +193,29 @@ p{margin:0 0 1em;max-width:62ch}
 /* article band */
 .band{position:relative;overflow:hidden;color:#EAF2F1;padding:clamp(48px,7vw,96px) 0 clamp(48px,6vw,80px);
   background:radial-gradient(80% 120% at 85% 120%,rgba(63,224,176,.22),transparent 60%),var(--night)}
-.band .frame > *{max-width:760px;margin-left:auto;margin-right:auto}
 .band .crumbs,.band .crumbs a{color:#8FA6A3}
-.band h1{font-size:clamp(2.4rem,1.3rem + 3.6vw,4.2rem);letter-spacing:-.045em;line-height:1.02;margin:18px auto 14px;color:#fff}
-.band .meta{color:#8FA6A3;margin:0 auto}
+.band h1{font-size:clamp(2.4rem,1.3rem + 3.6vw,4.4rem);letter-spacing:-.045em;line-height:1.02;margin:18px 0 14px;max-width:20ch;color:#fff}
+.band .meta{color:#8FA6A3;margin:0}
 .band + .frame article{padding-top:clamp(40px,5vw,64px)}
+
+/* docs layout */
+article.doc{max-width:none;display:grid;grid-template-columns:minmax(0,740px) minmax(0,1fr);column-gap:clamp(48px,7vw,128px);align-content:start}
+article.doc > *{grid-column:1;min-width:0}
+article.doc > .tablewrap,article.doc > video,article.doc > img,article.doc > .endcta,article.doc > .cap,article.doc > .win{grid-column:1 / -1}
+article.doc > .win{margin:36px 0}
+article.doc .win video{width:100%;height:auto;margin:0;border-radius:0;display:block}
+article.doc > .side{grid-column:2;grid-row:1 / span 8;align-self:start;display:flex;flex-direction:column;gap:28px;padding-top:6px}
+article.doc .tablewrap table{min-width:760px}
+.toc{display:flex;flex-direction:column;gap:2px;border-left:2px solid rgba(13,26,30,.1);padding-left:18px}
+.toc .toch{font-size:13px;font-weight:600;letter-spacing:0;color:var(--slate);margin:0 0 8px}
+.toc a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;padding:6px 0;transition:color .2s var(--ease)}
+.toc a:hover{color:var(--teal)}
+.sidecard{background:var(--deep);color:#EAF2F1;border-radius:20px;padding:26px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.sidecard h2{color:#fff;font-size:1.4rem;margin:4px 0 0}
+.sidecard p{color:var(--mist);font-size:15px;margin:0 0 6px}
+.sidecard .btn{width:100%;min-height:48px}
+.sidecard .sidelink{color:var(--mint);font-size:14px;font-weight:500;align-self:center}
+article.doc h2[id]{scroll-margin-top:24px}
 /* compare */
 .tablewrap{overflow-x:auto;margin-top:48px;border-radius:20px;background:var(--paper);box-shadow:0 0 0 1px rgba(13,26,30,.08)}
 table{width:100%;border-collapse:collapse;font-size:15.5px;min-width:780px}
@@ -239,7 +257,7 @@ footer .giant{font-weight:700;letter-spacing:-.06em;font-size:clamp(5rem,21.5vw,
 
 /* articles */
 .page main{background:var(--paper)}
-article{max-width:760px;margin:0 auto;padding:clamp(48px,7vw,96px) 0 clamp(72px,9vw,128px)}
+article{max-width:760px;padding:clamp(48px,7vw,96px) 0 clamp(72px,9vw,128px)}
 article h1{font-size:clamp(2.4rem,1.3rem + 3.6vw,4.2rem);letter-spacing:-.045em;line-height:1;margin:16px 0 14px}
 article h2{font-size:clamp(1.6rem,1.2rem + 1.4vw,2.3rem);letter-spacing:-.035em;margin:52px 0 14px}
 article .meta{color:var(--slate);margin-bottom:32px}
@@ -268,6 +286,9 @@ article .tablewrap{margin-left:0;margin-right:0}
   .truths{grid-template-columns:1fr}.truths > div{padding:26px 0!important;border-left:0!important}
   footer .cols{grid-template-columns:1fr 1fr}footer .about{grid-column:1/-1}
   .bar nav a.hide{display:none}
+  article.doc{grid-template-columns:1fr}
+  article.doc > .side{grid-column:1;grid-row:auto;order:99}
+  article.doc > .side .toc{display:none}
   .chapter{padding:clamp(64px,12vw,110px) 0}
   .runs{gap:64px}
   .lane{gap:14px;padding:24px 0}
@@ -649,16 +670,32 @@ urls = [page('', 'Slipstream: talk to your Mac, it does the work (free, open sou
              'Slipstream is a free, open-source Mac app you control with your voice. It clicks, types, opens apps and finds files using Claude, OpenAI, Gemini or a local model. Your voice never leaves your Mac.',
              home, [APP, faq_schema(FAQ)])]
 
+import re as _re
+def _slug(t):
+    return _re.sub(r'[^a-z0-9]+', '-', _re.sub(r'<[^>]+>', '', t).lower()).strip('-')
+
+def doc(body, root, cta=True, side_title='On this page'):
+    """Article layout: reading column on the left, a side rail on the right, wide blocks across both."""
+    heads = []
+    def add_id(m):
+        text = m.group(1); sid = _slug(text); heads.append((sid, _re.sub(r'<[^>]+>', '', text)))
+        return f'<h2 id="{sid}">{text}</h2>'
+    body = _re.sub(r'<h2>(.*?)</h2>', add_id, body)
+    toc = ''.join(f'<a href="#{i}">{html.escape(t)}</a>' for i, t in heads)
+    side = (f'<aside class="side"><nav class="toc" aria-label="{side_title}"><h2 class="toch">{side_title}</h2>{toc}</nav>' if toc else '<aside class="side">') + \
+        f'<div class="sidecard"><img src="{root}assets/logo.svg" alt="" width="36" height="36"><h2>Try Slipstream</h2><p>Talk to your Mac. Free and open source, and your voice never leaves your Mac.</p><a class="btn go" href="{REPO}/releases">Download for Mac</a><a class="sidelink" href="{REPO}">Read the code on GitHub</a></div></aside>'
+    return f'<div class="frame"><article class="doc">{side}{body}{endcta(root) if cta else ""}</article></div>'
+
 def band(crumbs, h1, meta):
     return f'<section class="band"><div class="frame"><div class="crumbs">{crumbs}</div><h1>{html.escape(h1)}</h1><p class="meta">{meta}</p></div></section>'
 
 def art(path, crumb, h1, meta, body, root):
-    return band(f'<a href="{root}">Home</a> › {crumb}', h1, meta) + f'<div class="frame"><article>{body}{endcta(root)}</article></div>'
+    return band(f'<a href="{root}">Home</a> › {crumb}', h1, meta) + doc(body, root)
 
 def table(root):
     return '<div class="tablewrap">' + COMPARE.split('<p class="cap">')[0] + '</div><p class="cap">As each project describes itself, December 2026. “—” means we could not check it. Respect to everyone building in this space: <a href="https://github.com/lymvista/DeskDive">DeskDive</a> and <a href="https://github.com/walidboulanouar/freefall">Freefall</a> are open source projects made with a lot of care. If one fits you better, use it.</p>'
 
-vid = lambda root, n, alt, w=960, h=540: f'<video autoplay muted loop playsinline preload="none" poster="{root}assets/{n}.jpg" width="{w}" height="{h}" aria-label="{alt}"><source src="{root}assets/{n}.mp4" type="video/mp4"></video>'
+vid = lambda root, n, alt, w=1280, h=752: f'<div class="win"><div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>{"Google Flights" if n == "flights" else "Excalidraw" if n == "diagram" else "skribbl.io"}</span></div><video autoplay muted loop playsinline preload="none" poster="{root}assets/{n}.jpg" width="{w}" height="{h}" aria-label="{alt}"><source src="{root}assets/{n}.mp4" type="video/mp4"></video></div>'
 
 sky = f'''<p>OpenAI Skydive lets ChatGPT use your computer for you. It is closed source, works with OpenAI models only, and needs a ChatGPT Pro plan. If you want the same idea without those limits, Slipstream is a free, open-source Mac app that does it with the AI you choose.</p>
 <h2>What is the same</h2>
@@ -701,14 +738,14 @@ urls.append(page('voice-control-mac', 'AI voice control for Mac: say it, and you
 cards = ''.join(f'<a href="{slug}/"><h3>{html.escape(t)}</h3><p>{html.escape(d)}</p></a>' for slug, t, d, _ in POSTS)
 urls.append(page('blog', 'Slipstream blog: AI voice control and computer use on Mac',
     'Notes on voice control, AI computer use, privacy and speed on the Mac, from the people who make Slipstream.',
-    band('<a href="../">Home</a> › Blog', 'Notes on talking to your Mac', 'Voice control, AI computer use, privacy and speed.') + f'<div class="frame"><article><div class="posts">{cards}</div></article></div>',
+    band('<a href="../">Home</a> › Blog', 'Notes on talking to your Mac', 'Voice control, AI computer use, privacy and speed.') + doc(f'<div class="posts">{cards}</div>', '../', cta=False),
     [crumbs(('Home', BASE + '/'), ('Blog', BASE + '/blog/'))]))
 for slug, t, d, body in POSTS:
     body = body.replace('<img src="../../assets/how-it-works.png"', '<img src="../../assets/how-it-works.png"').replace(COMPARE, table('../../'))
     a = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": t, "description": d, "datePublished": DATE, "dateModified": DATE,
          "author": {"@type": "Organization", "name": "Slipstream contributors"}, "image": BASE + '/assets/og.jpg', "mainEntityOfPage": f'{BASE}/blog/{slug}/'}
     urls.append(page(f'blog/{slug}', f'{t} | Slipstream', d,
-        band('<a href="../../">Home</a> › <a href="../">Blog</a>', t, 'December 20, 2026') + f'<div class="frame"><article>{body}{endcta("../../")}</article></div>',
+        band('<a href="../../">Home</a> › <a href="../">Blog</a>', t, 'December 20, 2026') + doc(body, '../../'),
         [a, crumbs(('Home', BASE + '/'), ('Blog', BASE + '/blog/'), (t, f'{BASE}/blog/{slug}/'))], 'article'))
 
 open(os.path.join(OUT, 'assets', 'site.css'), 'w').write(CSS)
