@@ -112,8 +112,13 @@ p{margin:0 0 1em;max-width:62ch}
 .window .row1 b{font-weight:600}.window .row1 span{color:var(--teal);font-weight:600}
 
 /* film */
-.film{margin-top:clamp(40px,5vw,64px);border-radius:24px;overflow:hidden;background:#020708;box-shadow:0 0 0 1px rgba(63,224,176,.18),0 40px 100px rgba(0,0,0,.45)}
-.film video{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.filmstage{position:relative;margin-top:clamp(44px,5vw,72px);padding:clamp(18px,3.5vw,56px);border-radius:32px;isolation:isolate;
+  background:radial-gradient(70% 90% at 50% 100%,rgba(63,224,176,.28),rgba(63,224,176,0) 70%),#0B262B}
+.film{border-radius:16px;overflow:hidden;background:#020708;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 40px 90px rgba(0,0,0,.55)}
+.chrome{display:flex;align-items:center;gap:8px;height:38px;padding:0 16px;background:#141C1F}
+.chrome i{width:12px;height:12px;border-radius:50%;background:#FF5F57}.chrome i:nth-child(2){background:#FEBC2E}.chrome i:nth-child(3){background:#28C840}
+.chrome span{flex:1;text-align:center;margin-right:52px;font-size:13px;font-weight:500;color:#8FA6A3}
+.film video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#020708}
 
 /* speeds */
 .lane{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:32px;padding:30px 0;align-items:start}
@@ -164,11 +169,21 @@ td:first-child{font-weight:600}
 .cmd button:hover{background:var(--mint-2)}
 
 /* footer */
-footer{background:var(--night);color:#9FB3B0;overflow:hidden;padding-top:clamp(64px,8vw,110px)}
-footer a{color:#EAF2F1;text-decoration:none}footer a:hover{color:var(--mint)}
-footer .cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3.5fr) minmax(0,3.5fr);gap:32px;font-size:15px}
-footer .cols nav{display:flex;flex-direction:column;gap:10px}
-footer .giant{font-weight:700;letter-spacing:-.06em;font-size:clamp(5rem,21vw,19rem);line-height:.78;color:var(--mint);white-space:nowrap;transform:translateY(16%);margin-top:clamp(48px,6vw,90px);text-align:center}
+footer{background:var(--night);color:#9FB3B0;overflow:hidden;padding-top:clamp(88px,10vw,150px);position:relative;isolation:isolate}
+footer::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 50% at 50% 100%,rgba(63,224,176,.14),transparent 70%)}
+footer a{color:#DCE8E6;text-decoration:none}footer a:hover{color:var(--mint)}
+footer .close{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,80px);align-items:end;padding-bottom:clamp(64px,8vw,110px);border-bottom:1px solid rgba(234,242,241,.1)}
+footer .close h2 span{display:block}
+footer .close h2{color:#fff;font-size:clamp(2.4rem,1.2rem + 4vw,5rem);letter-spacing:-.045em;line-height:1}
+footer .closego{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+footer .closego p{flex-basis:100%;margin:6px 0 0;font-size:14px;color:#8FA6A3}
+footer .cols{display:grid;grid-template-columns:minmax(0,5fr) repeat(3,minmax(0,2.4fr));gap:32px;padding:clamp(48px,6vw,80px) 0 40px}
+footer .cols h3{color:#fff;font-size:15px;font-weight:600;letter-spacing:0;margin:0 0 14px}
+footer .cols nav{display:flex;flex-direction:column;gap:10px;font-size:15px}
+footer .about .mark{color:#fff;margin-bottom:14px}
+footer .about p{font-size:15px;color:#9FB3B0;max-width:34ch}
+footer .legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13.5px;color:#6F8784;padding-bottom:8px}
+footer .giant{font-weight:700;letter-spacing:-.06em;font-size:clamp(5rem,21.5vw,19.5rem);line-height:.78;color:var(--mint);white-space:nowrap;transform:translateY(17%);margin-top:clamp(24px,3vw,48px);text-align:center}
 
 /* articles */
 .page main{background:var(--paper)}
@@ -192,7 +207,8 @@ article .tablewrap table{min-width:640px}
 .posts a p{color:var(--slate);margin:0}
 
 @media (max-width:900px){
-  .split,.run,.run:nth-child(even),.facts,.qa,.lane,footer .cols{grid-template-columns:1fr}
+  .split,.run,.run:nth-child(even),.facts,.qa,.lane,footer .close{grid-template-columns:1fr}
+  footer .cols{grid-template-columns:1fr 1fr}footer .about{grid-column:1/-1}
   .run:nth-child(even) .say-block{order:0}
   .window{display:none}
   .bar nav a.hide{display:none}
@@ -237,12 +253,20 @@ def page(path, title, desc, body, schema=None, kind='website'):
 <main>
 {body}
 </main>
-<footer><div class="frame">
-<div class="cols">
-<p>Slipstream is free and open source under the MIT license.<br>Not affiliated with OpenAI, Anthropic, Google or Apple.</p>
-<nav aria-label="Site"><a href="{root}">Home</a><a href="{root}voice-control-mac/">Voice control for Mac</a><a href="{root}openai-skydive-alternative/">OpenAI Skydive alternative</a><a href="{root}blog/">Blog</a></nav>
-<nav aria-label="Project"><a href="{REPO}">GitHub</a><a href="{REPO}/releases">Download</a><a href="{REPO}/blob/main/CONTRIBUTING.md">Contribute</a></nav>
+<footer>
+<div class="frame">
+<div class="close">
+<h2><span>Say it once.</span> <span>Your Mac does it.</span></h2>
+<div class="closego"><a class="btn go" href="{REPO}/releases">Download for Mac</a><a class="btn ghost" href="{REPO}">Star it on GitHub</a>
+<p>Free and open source. macOS 26 on Apple silicon.</p></div>
 </div>
+<div class="cols">
+<div class="about"><a class="mark" href="{root}"><img src="{root}assets/logo.svg" alt="" width="26" height="26">Slipstream</a><p>Talk to your Mac. It clicks, types and opens things for you, with the AI you choose. Your voice never leaves your Mac.</p></div>
+<nav aria-label="Product"><h3>Product</h3><a href="{root}#try">Watch it work</a><a href="{root}#runs">Real runs</a><a href="{root}#install">Install</a><a href="{REPO}/releases">Releases</a></nav>
+<nav aria-label="Learn"><h3>Learn</h3><a href="{root}voice-control-mac/">Voice control for Mac</a><a href="{root}openai-skydive-alternative/">OpenAI Skydive alternative</a><a href="{root}blog/">Blog</a></nav>
+<nav aria-label="Project"><h3>Project</h3><a href="{REPO}">GitHub</a><a href="{REPO}/blob/main/CONTRIBUTING.md">Contribute</a><a href="{REPO}/blob/main/SECURITY.md">Security</a><a href="{REPO}/blob/main/LICENSE">MIT license</a></nav>
+</div>
+<div class="legal"><span>Not affiliated with OpenAI, Anthropic, Google or Apple.</span><span>Made in the open, 2026.</span></div>
 <div class="giant" aria-hidden="true">Slipstream</div>
 </div></footer>
 </body></html>'''
@@ -351,7 +375,7 @@ home = f'''
 <section class="chapter dark" id="try" aria-labelledby="tryh"><div class="frame">
 <div class="split top"><h2 id="tryh">Watch it work.</h2>
 <p class="lead" style="margin-top:0">Real runs on a Mac, one sentence each: it plays Skribbl, finds flights to Tokyo, filters to nonstop and draws a diagram. Nothing is staged.</p></div>
-<div class="film"><video controls autoplay muted loop playsinline preload="metadata" poster="assets/launch.jpg" width="1280" height="720" aria-label="Slipstream launch video: real runs of Skribbl, Google Flights and Excalidraw"><source src="assets/launch.mp4" type="video/mp4"></video></div>
+<div class="filmstage"><div class="film"><div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>Real runs, recorded on a Mac</span></div><video controls autoplay muted loop playsinline preload="metadata" poster="assets/launch.jpg" width="1280" height="720" aria-label="Slipstream launch video: real runs of Skribbl, Google Flights and Excalidraw"><source src="assets/launch.mp4" type="video/mp4"></video></div></div>
 <p class="cap">Music: “Voxel Revolution” by Kevin MacLeod (incompetech.com), licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Press play with sound on to hear it.</p>
 </div></section>
 
@@ -411,8 +435,8 @@ home = f'''
 <div style="margin-top:36px">{''.join(f'<div class="qa"><h3>{html.escape(q)}</h3><p>{html.escape(a)}</p></div>' for q, a in FAQ)}</div>
 </div></section>
 
-<section class="chapter dark" id="install" aria-labelledby="ins"><div class="frame split top">
-<div><h2 id="ins">Install it in one line.</h2></div>
+<section class="chapter" id="install" aria-labelledby="ins"><div class="frame split top">
+<div><h2 id="ins">Install it.</h2></div>
 <div>
 <p class="lead">Needs an Apple silicon Mac with macOS 26 or later. The script checks the download against the release checksum, then puts Slipstream in Applications.</p>
 <div class="cmd"><pre><code id="cmdtext">{INSTALL}</code></pre><button type="button" id="copy">Copy</button></div>

@@ -95,7 +95,7 @@
 <section class="chapter dark" id="try" aria-labelledby="tryh"><div class="frame">
 <div class="split top"><h2 id="tryh">Watch it work.</h2>
 <p class="lead" style="margin-top:0">Real runs on a Mac, one sentence each: it plays Skribbl, finds flights to Tokyo, filters to nonstop and draws a diagram. Nothing is staged.</p></div>
-<div class="film"><video controls autoplay muted loop playsinline preload="metadata" poster="assets/launch.jpg" width="1280" height="720" aria-label="Slipstream launch video: real runs of Skribbl, Google Flights and Excalidraw"><source src="assets/launch.mp4" type="video/mp4"></video></div>
+<div class="filmstage"><div class="film"><div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>Real runs, recorded on a Mac</span></div><video controls autoplay muted loop playsinline preload="metadata" poster="assets/launch.jpg" width="1280" height="720" aria-label="Slipstream launch video: real runs of Skribbl, Google Flights and Excalidraw"><source src="assets/launch.mp4" type="video/mp4"></video></div></div>
 <p class="cap">Music: “Voxel Revolution” by Kevin MacLeod (incompetech.com), licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Press play with sound on to hear it.</p>
 </div></section>
 
@@ -165,8 +165,8 @@
 <div style="margin-top:36px"><div class="qa"><h3>Is Slipstream free?</h3><p>Yes. Slipstream is free and open source under the MIT license. You pay only for the AI model you choose, or nothing if you run a model on your own Mac with Ollama or LM Studio.</p></div><div class="qa"><h3>Does my voice leave my Mac?</h3><p>No. Speech is turned into text on the Mac with Apple&#x27;s on-device speech recognition. The sound is never sent anywhere.</p></div><div class="qa"><h3>Which AI models does it work with?</h3><p>Claude, OpenAI, Gemini, Groq, OpenRouter, DeepSeek, Ollama or LM Studio on your own Mac, any compatible server, or your ChatGPT plan through Codex.</p></div><div class="qa"><h3>Do I need an API key?</h3><p>Not with Ollama or LM Studio running a model on your Mac, or with your ChatGPT plan through Codex. For the best speed, a Claude key with Haiku is the quickest and one of the cheapest.</p></div><div class="qa"><h3>Will it take over my mouse?</h3><p>While it works, yes. Move the mouse, press a key, scroll, press Escape or say &quot;stop&quot;, and it stops at once.</p></div><div class="qa"><h3>Is it safe?</h3><p>It asks before it presses things like Send, Delete, Buy or Publish, before quitting an app and before running commands, and it never types into password fields. These rules run on the Mac. They match English words on labelled controls, so watch it work.</p></div><div class="qa"><h3>Which Macs does it run on?</h3><p>Apple silicon Macs with macOS 26 or later. Intel Macs are not supported.</p></div><div class="qa"><h3>Is it an OpenAI Skydive alternative?</h3><p>It does a similar job: you ask in plain words and it uses your Mac for you. Unlike Skydive it is open source, works with many AI providers including local models, and does not need a ChatGPT Pro plan.</p></div></div>
 </div></section>
 
-<section class="chapter dark" id="install" aria-labelledby="ins"><div class="frame split top">
-<div><h2 id="ins">Install it in one line.</h2></div>
+<section class="chapter" id="install" aria-labelledby="ins"><div class="frame split top">
+<div><h2 id="ins">Install it.</h2></div>
 <div>
 <p class="lead">Needs an Apple silicon Mac with macOS 26 or later. The script checks the download against the release checksum, then puts Slipstream in Applications.</p>
 <div class="cmd"><pre><code id="cmdtext">curl -fsSL https://raw.githubusercontent.com/SumitTeli/slipstream/main/scripts/install.sh | bash</code></pre><button type="button" id="copy">Copy</button></div>
@@ -253,12 +253,20 @@
 </script>
 
 </main>
-<footer><div class="frame">
-<div class="cols">
-<p>Slipstream is free and open source under the MIT license.<br>Not affiliated with OpenAI, Anthropic, Google or Apple.</p>
-<nav aria-label="Site"><a href="./">Home</a><a href="./voice-control-mac/">Voice control for Mac</a><a href="./openai-skydive-alternative/">OpenAI Skydive alternative</a><a href="./blog/">Blog</a></nav>
-<nav aria-label="Project"><a href="https://github.com/SumitTeli/slipstream">GitHub</a><a href="https://github.com/SumitTeli/slipstream/releases">Download</a><a href="https://github.com/SumitTeli/slipstream/blob/main/CONTRIBUTING.md">Contribute</a></nav>
+<footer>
+<div class="frame">
+<div class="close">
+<h2><span>Say it once.</span> <span>Your Mac does it.</span></h2>
+<div class="closego"><a class="btn go" href="https://github.com/SumitTeli/slipstream/releases">Download for Mac</a><a class="btn ghost" href="https://github.com/SumitTeli/slipstream">Star it on GitHub</a>
+<p>Free and open source. macOS 26 on Apple silicon.</p></div>
 </div>
+<div class="cols">
+<div class="about"><a class="mark" href="./"><img src="./assets/logo.svg" alt="" width="26" height="26">Slipstream</a><p>Talk to your Mac. It clicks, types and opens things for you, with the AI you choose. Your voice never leaves your Mac.</p></div>
+<nav aria-label="Product"><h3>Product</h3><a href="./#try">Watch it work</a><a href="./#runs">Real runs</a><a href="./#install">Install</a><a href="https://github.com/SumitTeli/slipstream/releases">Releases</a></nav>
+<nav aria-label="Learn"><h3>Learn</h3><a href="./voice-control-mac/">Voice control for Mac</a><a href="./openai-skydive-alternative/">OpenAI Skydive alternative</a><a href="./blog/">Blog</a></nav>
+<nav aria-label="Project"><h3>Project</h3><a href="https://github.com/SumitTeli/slipstream">GitHub</a><a href="https://github.com/SumitTeli/slipstream/blob/main/CONTRIBUTING.md">Contribute</a><a href="https://github.com/SumitTeli/slipstream/blob/main/SECURITY.md">Security</a><a href="https://github.com/SumitTeli/slipstream/blob/main/LICENSE">MIT license</a></nav>
+</div>
+<div class="legal"><span>Not affiliated with OpenAI, Anthropic, Google or Apple.</span><span>Made in the open, 2026.</span></div>
 <div class="giant" aria-hidden="true">Slipstream</div>
 </div></footer>
 </body></html>
