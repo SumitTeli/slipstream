@@ -1262,8 +1262,16 @@ actor Agent {
         }
         try await screen.start()
         let text = await readElements()
+        // DeskDive's frame gate (MIT OR Apache-2.0): an identical screen is not sent twice in one request.
+        // The picture already in this conversation still holds, and saying so tells the model its step did nothing.
+        let stack = Self.windows()
+        if images > 0, let before = pictured, before == stack, screen.unchangedSinceGiven {
+            touched = false
+            Metrics.log("observe_unchanged", since: t)
+            return (text.map { [["type": "text", "text": $0]] } ?? []) + [["type": "text", "text": "The screen has not changed since the last picture."]]
+        }
         let jpeg = try screen.jpeg()
-        pictured = Self.windows(); touched = false
+        pictured = stack; touched = false
         images += 1
         Metrics.log("observe", since: t)
         return (text.map { [["type": "text", "text": $0]] } ?? []) + [Self.image(jpeg)]

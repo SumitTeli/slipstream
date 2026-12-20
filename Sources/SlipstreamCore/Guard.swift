@@ -4,7 +4,7 @@ import Foundation
 // The window check and the repeat rule follow Freefall (MIT License, Copyright (c) 2026 Freefall contributors).
 
 /// Windows front to back at one moment, to notice when something slid in between looking and clicking.
-public struct WindowStack: Sendable {
+public struct WindowStack: Sendable, Equatable {
     public struct Item: Sendable, Equatable {
         public var id: Int, owner: Int32, frame: CGRect
         public init(id: Int, owner: Int32, frame: CGRect) { self.id = id; self.owner = owner; self.frame = frame }

@@ -181,6 +181,13 @@ final class Screen: NSObject, SCStreamOutput, SCStreamDelegate, @unchecked Senda
         // The pointer or a hover tint may touch a few of them.
         return n > 0 && Double(off) / Double(n) > 0.25
     }
+    /// Nothing on screen has moved since the last picture handed out (a blinking caret does not count).
+    var unchangedSinceGiven: Bool {
+        lock.withLock {
+            guard let g = given, let f = frame, CVPixelBufferGetWidth(f) == CVPixelBufferGetWidth(g.pb), CVPixelBufferGetHeight(f) == CVPixelBufferGetHeight(g.pb) else { return false }
+            return changedAt <= g.at
+        }
+    }
     func jpeg() throws -> Data {
         guard let pb = latest else { throw ActionError("No screen picture yet") }
         lock.withLock { given = (pb, now()) }

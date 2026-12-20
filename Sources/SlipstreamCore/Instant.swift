@@ -15,7 +15,7 @@ public enum Instant {
         let quoted = text.contains(where: { "\"\u{201C}\u{201D}\u{2018}".contains($0) }) || text.contains(#/(?:^|\s)'|'(?:\s|$)/#)
         let s = said(text)
         if let x = spoken(s) { return x }
-        if quoted, browserPhrase(s) != nil || ["undo", "undo that", "undo it", "undo this", "copy", "paste"].contains(s) { return nil }
+        if quoted, browserPhrase(s) != nil || ["undo", "undo that", "undo it", "undo this", "copy", "paste", "select all", "select everything"].contains(s) { return nil }
         if let k = browserPhrase(s) { return .key(k, times: 1) }
         if let m = s.wholeMatch(of: #/(?:set |turn |change )?(?:the )?(?:volume|sound) (?:to |at )?(\d{1,3})(?: ?%| percent)?/#), let v = Int(m.1), v <= 100 { return .volume(v) }
         if ["mute", "mute the sound", "mute the volume", "mute sound", "mute volume"].contains(s) { return .volume(0) }
@@ -33,6 +33,7 @@ public enum Instant {
         case "undo", "undo that", "undo it", "undo this", "deshacer", "deshace", "deshacer eso", "deshace eso": return .key("cmd+z", times: 1)
         case "copy": return .key("cmd+c", times: 1)
         case "paste": return .key("cmd+v", times: 1)
+        case "select all", "select everything": return .key("cmd+a", times: 1)
         default: break
         }
         // "open X" only when X is a short name; anything with more to do goes to the model.
